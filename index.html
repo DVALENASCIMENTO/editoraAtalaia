@@ -4,516 +4,141 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Biblioteca Digital — Editora Atalaia</title>
 
     <meta
         name="description"
-        content="Editora Atalaia — Levantando vozes, publicando verdades."
+        content="Biblioteca Digital Editora Atalaia — uma coleção de estudos bíblicos, teológicos, devocionais, ministeriais e clássicos cristãos."
     >
 
-    <meta
-        name="author"
-        content="Editora Atalaia"
-    >
+    <meta name="theme-color" content="#080909">
 
-    <title>Editora Atalaia</title>
-
-    <!-- CSS -->
-    <link
-        rel="stylesheet"
-        href="css/style.css"
-    >
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- ==================================================
-         CABEÇALHO
-    =================================================== -->
+    <!-- LOGOMARCA -->
 
     <header class="cabecalho">
 
-        <div class="logo">
-
-            <img
-                src="images/logoEditoraAtalaia.png"
-                alt="Editora Atalaia"
-            >
-
-        </div>
-
-        <nav class="menu" aria-label="Menu principal">
-
-            <a href="#inicio">Início</a>
-
-            <a href="#catalogo">Catálogo</a>
-
-            <a href="#sobre">Sobre</a>
-
-            <a href="#contato">Contato</a>
-
-        </nav>
+        <img
+            src="images/logoEditoraAtalaia.png"
+            alt="Editora Atalaia"
+            class="logo-biblioteca">
 
     </header>
 
 
-    <!-- ==================================================
-         CONTEÚDO PRINCIPAL
-    =================================================== -->
+    <!-- APRESENTAÇÃO -->
 
-    <main>
+    <section class="hero">
 
-        <!-- =========================
-             INÍCIO
-        ========================== -->
+        <h1>Biblioteca Digital</h1>
 
-        <section
-            id="inicio"
-            class="hero"
-        >
+        <h2>Editora Atalaia • Ministério Atalaia</h2>
 
-            <div class="hero-conteudo">
+        <p>
+            Uma biblioteca dedicada ao estudo das Escrituras,
+            ao aprofundamento da fé cristã e à preservação
+            do conhecimento bíblico e teológico.
+            Explore nossas coleções de estudos bíblicos,
+            doutrinas cristãs, história da Igreja,
+            formação ministerial, vida devocional
+            e clássicos do cristianismo.
+        </p>
 
-                <span class="hero-subtitulo">
-                    EDITORA
-                </span>
+    </section>
 
-                <h1>
-                    ATALAIA
-                </h1>
 
-                <p>
-                    Levantando vozes • Publicando verdades
-                </p>
+    <!-- BIBLIOTECA -->
 
-                <a
-                    href="#catalogo"
-                    class="botao"
-                >
-                    Conheça nosso catálogo
-                </a>
+    <main class="biblioteca">
 
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             CATÁLOGO
-        ========================== -->
-
-        <section
-            id="catalogo"
-            class="catalogo"
-        >
-
-            <div class="secao-titulo">
-
-                <span>
-                    NOSSO CATÁLOGO
-                </span>
-
-                <h2>
-                    Biblioteca Atalaia
-                </h2>
-
-                <p>
-                    Livros, estudos e obras para edificação,
-                    conhecimento e formação cristã.
-                </p>
-
-            </div>
-
-
-            <!-- ESTANTE -->
-
-            <div class="estante-editora">
-
-                <div class="estante-header">
-
-                    <span>
-                        EDITORA
-                    </span>
-
-                    <h2>
-                        ATALAIA
-                    </h2>
-
-                    <p>
-                        Levantando vozes • Publicando verdades
-                    </p>
-
-                </div>
-
-
-                <div
-                    class="estante"
-                    aria-label="Catálogo de livros"
-                >
-
-                    <!-- LIVRO 1 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="0"
-                        aria-label="Abrir livro Atos 1.8"
-                    >
-
-                        <span class="livro-numero">
-                            01
-                        </span>
-
-                        <span class="livro-titulo">
-                            BATISMO NAS ÁGUAS
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 2 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="1"
-                        aria-label="Abrir livro Quem é Jesus Cristo"
-                    >
-
-                        <span class="livro-numero">
-                            02
-                        </span>
-
-                        <span class="livro-titulo">
-                            QUEM É JESUS CRISTO
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 3 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="2"
-                        aria-label="Abrir livro Quem é Deus"
-                    >
-
-                        <span class="livro-numero">
-                            03
-                        </span>
-
-                        <span class="livro-titulo">
-                            QUEM É DEUS
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 4 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="3"
-                        aria-label="Abrir livro O Espírito Santo"
-                    >
-
-                        <span class="livro-numero">
-                            04
-                        </span>
-
-                        <span class="livro-titulo">
-                            O ESPÍRITO SANTO
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 5 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="4"
-                        aria-label="Abrir livro O Homem e o Pecado"
-                    >
-
-                        <span class="livro-numero">
-                            05
-                        </span>
-
-                        <span class="livro-titulo">
-                            O HOMEM E O PECADO
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 6 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="5"
-                        aria-label="Abrir livro A Doutrina dos Apóstolos"
-                    >
-
-                        <span class="livro-numero">
-                            06
-                        </span>
-
-                        <span class="livro-titulo">
-                            A DOUTRINA DOS APÓSTOLOS
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 7 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="6"
-                        aria-label="Abrir livro Igreja e Política"
-                    >
-
-                        <span class="livro-numero">
-                            07
-                        </span>
-
-                        <span class="livro-titulo">
-                            IGREJA E POLÍTICA
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 8 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="7"
-                        aria-label="Abrir livro Escola de Elias"
-                    >
-
-                        <span class="livro-numero">
-                            08
-                        </span>
-
-                        <span class="livro-titulo">
-                            ESCOLA DE ELIAS
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 9 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="8"
-                        aria-label="Abrir livro Discipulado Cristão"
-                    >
-
-                        <span class="livro-numero">
-                            09
-                        </span>
-
-                        <span class="livro-titulo">
-                            DISCIPULADO CRISTÃO
-                        </span>
-
-                    </button>
-
-
-                    <!-- LIVRO 10 -->
-
-                    <button
-                        type="button"
-                        class="livro"
-                        data-livro="9"
-                        aria-label="Abrir livro Mudam os Tempos, os Reis... Mas Deus Continua no Trono!"
-                    >
-
-                        <span class="livro-numero">
-                            10
-                        </span>
-
-                        <span class="livro-titulo">
-                            MUDAM OS TEMPOS...
-                        </span>
-
-                    </button>
-
-                </div>
-
-
-                <div class="estante-madeira"></div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             SOBRE
-        ========================== -->
-
-        <section
-            id="sobre"
-            class="sobre"
-        >
-
-            <div class="secao-titulo">
-
-                <span>
-                    SOBRE NÓS
-                </span>
-
-                <h2>
-                    Editora Atalaia
-                </h2>
-
-            </div>
-
-            <div class="sobre-conteudo">
-
-                <p>
-                    A Editora Atalaia nasce com o propósito de
-                    levantar vozes e publicar verdades que
-                    contribuam para a edificação da Igreja,
-                    formação cristã e proclamação do Evangelho.
-                </p>
-
-                <p>
-                    Publicamos livros, estudos, devocionais,
-                    materiais de discipulado e conteúdos
-                    voltados à formação bíblica e ministerial.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             CONTATO
-        ========================== -->
-
-        <section
-            id="contato"
-            class="contato"
-        >
-
-            <div class="secao-titulo">
-
-                <span>
-                    CONTATO
-                </span>
-
-                <h2>
-                    Fale com a Editora Atalaia
-                </h2>
-
-            </div>
-
-            <div class="contato-conteudo">
-
-                <p>
-                    Entre em contato conosco para conhecer
-                    nossas publicações e projetos editoriais.
-                </p>
-
-            </div>
-
-        </section>
+        <div id="prateleirasBiblioteca"></div>
 
     </main>
 
 
-    <!-- ==================================================
-         POPUP / MODAL DO LIVRO
-    =================================================== -->
+    <!-- POPUP DO LIVRO -->
 
     <div
+        class="popup-livro"
         id="popupLivro"
-        class="popup"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="livroTitulo"
-        aria-hidden="true"
-    >
+        aria-hidden="true">
 
-        <div class="popup-conteudo">
-
-            <!-- BOTÃO FECHAR -->
+        <div
+            class="popup-livro-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="livroTitulo">
 
             <button
-                type="button"
-                class="fechar-popup"
+                class="popup-fechar"
                 id="fecharPopup"
-                aria-label="Fechar janela"
-            >
+                type="button"
+                aria-label="Fechar">
+
                 &times;
+
             </button>
 
+            <div class="popup-livro-corpo">
 
-            <div class="popup-livro">
-
-
-                <!-- CAPA -->
-
-                <div class="popup-capa">
+                <div class="popup-capa-area">
 
                     <img
                         id="livroCapa"
                         src=""
-                        alt="Capa do livro"
-                    >
+                        alt="Capa do livro">
 
                 </div>
 
+                <div class="popup-informacoes">
 
-                <!-- INFORMAÇÕES -->
-
-                <div class="popup-info">
-
-                    <span class="popup-editora">
+                    <span class="popup-identificacao">
                         EDITORA ATALAIA
                     </span>
 
-                    <h2 id="livroTitulo">
-                        Título do Livro
-                    </h2>
+                    <h2 id="livroTitulo"></h2>
 
-                    <p id="livroAutor">
-                        Autor
-                    </p>
+                    <h3 id="livroSubtitulo"></h3>
 
-                    <p id="livroDescricao">
-                        Descrição do livro.
-                    </p>
+                    <div class="popup-divisor"></div>
+
+                    <p id="livroDescricao"></p>
 
                     <a
-                        id="livroPdf"
-                        class="botao-pdf"
                         href="#"
+                        id="livroFlipbook"
+                        class="popup-botao"
                         target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        📖 Ler PDF
+                        rel="noopener"
+                        hidden>
+
+                        ABRIR FLIPBOOK
+
+                        <span aria-hidden="true">→</span>
+
                     </a>
 
+                    <p
+                        id="avisoPreparacao"
+                        class="aviso-preparacao">
+
+                        Obra em preparação editorial.
+
+                    </p>
+
                 </div>
+
+            </div>
+
+            <div class="popup-assinatura">
+
+                EDITORA ATALAIA • MINISTÉRIO ATALAIA
 
             </div>
 
@@ -522,48 +147,39 @@
     </div>
 
 
-    <!-- ==================================================
-         RODAPÉ
-    =================================================== -->
+    <!-- RODAPÉ -->
 
     <footer class="rodape">
 
-        <div class="rodape-logo">
-
-            <img
-                src="images/logoEditoraAtalaia.png"
-                alt="Editora Atalaia"
-            >
-
-        </div>
-
         <p>
-            Levantando vozes • Publicando verdades
+            <strong>Biblioteca Digital Editora Atalaia</strong>
         </p>
 
         <p>
-            &copy; <span id="anoAtual"></span>
-            Editora Atalaia.
-            Todos os direitos reservados.
+            Editora Atalaia • Ministério Atalaia
         </p>
 
         <p>
-            2 Tessalonicenses 3:1
+            Conhecimento bíblico, formação cristã e preservação
+            da fé fundamentada nas Escrituras.
+        </p>
+
+        <p class="rodape-direitos">
+
+            &copy;
+
+            <span id="anoAtual"></span>
+
+            Ministério Atalaia. Todos os direitos reservados.
+
         </p>
 
     </footer>
 
 
-    <!-- ==================================================
-         JAVASCRIPT
-    =================================================== -->
+    <!-- JAVASCRIPT -->
 
-    <script
-        src="js/script.js"
-        defer
-    ></script>
+    <script src="js/script.js" defer></script>
 
 </body>
-
 </html>
-

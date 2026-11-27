@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241019">
+<title>ATB-001 — Introdução ao Antigo Testamento | Editora Atalaia</title>
+<style>
+:root{--wine:#351421;--wine2:#4b1d2d;--gold:#c7a56a;--paper:#fffdf8;--ink:#292521;--muted:#766d65;--line:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;background:#171317;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(35,15,25,.97);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid rgba(199,165,106,.45)}
+.brand{font:600 13px Arial,sans-serif;letter-spacing:.13em;color:#e7d4b1}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{cursor:pointer}
+.ctrl{border:1px solid #8e6e4d;background:#3c1b2a;color:#fff;padding:9px 13px;border-radius:5px;font:13px Arial,sans-serif}
+.ctrl:hover{background:#5a2b3d}
+.counter{font:13px Arial,sans-serif;color:#eadfcf;min-width:72px;text-align:center}
+.layout{max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.sidebar{background:#261b22;border:1px solid #59404a;border-radius:8px;padding:16px;height:calc(100vh - 120px);overflow:auto;position:sticky;top:82px;color:#eee}
+.sidebar h2{font:600 13px Arial,sans-serif;letter-spacing:.12em;color:var(--gold);margin:4px 0 14px}
+.toc-item{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:transparent;border:0;border-bottom:1px solid #493640;color:#eee;padding:9px 4px;font:13px Arial,sans-serif;line-height:1.35}
+.toc-item span{color:var(--gold);font-weight:bold;min-width:22px}
+.toc-item:hover,.toc-item.active{color:#f1d7a4;background:#392630}
+.reader{min-width:0}
+.book-shell{background:#392530;padding:18px;border-radius:9px;box-shadow:0 18px 55px #0008}
+.page{display:none;background:var(--paper);min-height:700px;box-shadow:0 3px 18px #0004;padding:clamp(26px,5vw,64px);position:relative}
+.page.active{display:block}
+.page-inner{max-width:760px;margin:0 auto;min-height:590px;display:flex;flex-direction:column}
+.running{font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6b45;margin-bottom:30px}
+.page h1{font-size:clamp(25px,3.2vw,38px);line-height:1.15;color:var(--wine);margin:0 0 16px;font-weight:normal}
+.gold-rule{height:2px;width:82px;background:var(--gold);margin:0 0 28px}
+.page p{font-size:17px;line-height:1.78;margin:0 0 17px;text-align:justify}
+.page footer{margin-top:auto;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#8a7d70;font:10px Arial,sans-serif;letter-spacing:.08em}
+.cover{background:linear-gradient(145deg,#27101b,#4a1b2d 65%,#241019);color:#f8f0e5;text-align:center;justify-content:center}
+.cover .page-inner{justify-content:center;align-items:center;min-height:600px}
+.cover .running{color:#d8bd8e}
+.cover h1{color:#f3e7d4;font-size:clamp(38px,6vw,64px);max-width:650px;letter-spacing:.02em}
+.cover .gold-rule{width:130px;height:3px;margin:12px auto 32px}
+.cover p{text-align:center;color:#e6d6c2;font-size:18px;max-width:620px}
+.cover p:nth-of-type(2){font:600 14px Arial,sans-serif;letter-spacing:.18em;margin-top:40px}
+.cover footer{width:100%;border-color:#795264;color:#d5c3b0}
+.notice{margin:14px 0 0;background:#fff6e6;border-left:4px solid #b28a4f;padding:12px 15px;color:#4a3d2d;font:13px/1.5 Arial,sans-serif}
+.progress{height:3px;background:#59404a}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+@media(max-width:800px){
+ .layout{display:block;margin:12px auto}
+ .sidebar{position:relative;top:auto;height:auto;max-height:220px;margin-bottom:14px}
+ .book-shell{padding:7px}
+ .page{min-height:75vh;padding:26px 22px}
+ .page-inner{min-height:68vh}
+ .page p{font-size:16px}
+ .topbar{align-items:flex-start;flex-direction:column}
+ .controls{width:100%;justify-content:space-between}
+}
+@media print{
+ body{background:white}
+ .topbar,.sidebar,.notice{display:none!important}
+ .layout{display:block;margin:0;padding:0}
+ .book-shell{padding:0;background:white;box-shadow:none}
+ .page{display:block!important;page-break-after:always;min-height:0;box-shadow:none;padding:2cm}
+ .page-inner{min-height:24cm}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EDITORA ATALAIA · BIBLIOTECA BÍBLICA</div>
+  <div class="controls">
+    <button class="ctrl" id="prev">← Anterior</button>
+    <span class="counter" id="counter">1 / 41</span>
+    <button class="ctrl" id="next">Próxima →</button>
+    <button class="ctrl" id="print">Imprimir</button>
+  </div>
+</header>
+<div class="progress"><span id="progress"></span></div>
+<main class="layout">
+  <aside class="sidebar">
+    <h2>SUMÁRIO</h2>
+    <button class="toc-item" data-target="1"><span>01</span>Apresentação da Editora</button><button class="toc-item" data-target="2"><span>02</span>Prefácio</button><button class="toc-item" data-target="3"><span>03</span>Introdução geral</button><button class="toc-item" data-target="4"><span>04</span>Objetivos da obra e orientações para o estudo</button><button class="toc-item" data-target="5"><span>05</span>O que é o Antigo Testamento?</button><button class="toc-item" data-target="6"><span>06</span>A origem e a formação das Escrituras</button><button class="toc-item" data-target="7"><span>07</span>O cânon do Antigo Testamento</button><button class="toc-item" data-target="8"><span>08</span>Os idiomas do Antigo Testamento</button><button class="toc-item" data-target="9"><span>09</span>Geografia bíblica</button><button class="toc-item" data-target="10"><span>10</span>Povos e civilizações do mundo antigo</button><button class="toc-item" data-target="11"><span>11</span>Cultura, religião e sociedade</button><button class="toc-item" data-target="12"><span>12</span>O período patriarcal</button><button class="toc-item" data-target="13"><span>13</span>O Êxodo e a formação de Israel</button><button class="toc-item" data-target="14"><span>14</span>A Lei e o Tabernáculo</button><button class="toc-item" data-target="15"><span>15</span>A conquista e o período dos juízes</button><button class="toc-item" data-target="16"><span>16</span>A monarquia unida</button><button class="toc-item" data-target="17"><span>17</span>Os reinos de Israel e Judá</button><button class="toc-item" data-target="18"><span>18</span>O exílio e o retorno</button><button class="toc-item" data-target="19"><span>19</span>O Pentateuco</button><button class="toc-item" data-target="20"><span>20</span>Livros históricos: conquista e estabelecimento</button><button class="toc-item" data-target="21"><span>21</span>Livros históricos: monarquia e exílio</button><button class="toc-item" data-target="22"><span>22</span>Livros poéticos e sapienciais</button><button class="toc-item" data-target="23"><span>23</span>Profetas Maiores</button><button class="toc-item" data-target="24"><span>24</span>Profetas Menores</button><button class="toc-item" data-target="25"><span>25</span>Deus e sua revelação</button><button class="toc-item" data-target="26"><span>26</span>A criação e a humanidade</button><button class="toc-item" data-target="27"><span>27</span>As alianças bíblicas</button><button class="toc-item" data-target="28"><span>28</span>O sistema sacrificial e a adoração</button><button class="toc-item" data-target="29"><span>29</span>A esperança messiânica</button><button class="toc-item" data-target="30"><span>30</span>A mensagem profética</button><button class="toc-item" data-target="31"><span>31</span>A relação entre o Antigo e o Novo Testamento</button><button class="toc-item" data-target="32"><span>32</span>A autoridade e a atualidade do Antigo Testamento</button><button class="toc-item" data-target="33"><span>33</span>Glossário de termos teológicos e bíblicos</button><button class="toc-item" data-target="34"><span>34</span>Cronologia geral do Antigo Testamento</button><button class="toc-item" data-target="35"><span>35</span>Mapas e quadros históricos</button><button class="toc-item" data-target="36"><span>36</span>Tabelas dos reis de Israel e Judá</button><button class="toc-item" data-target="37"><span>37</span>Quadro cronológico dos profetas</button><button class="toc-item" data-target="38"><span>38</span>Referências bibliográficas</button><button class="toc-item" data-target="39"><span>39</span>Índice de passagens bíblicas</button><button class="toc-item" data-target="40"><span>40</span>Índice remissivo</button>
+  </aside>
+  <section class="reader">
+    <div class="book-shell" id="book">
+      
+    <article class="page cover" data-page="0">
+      <div class="page-inner">
+        <div class="running">Biblioteca Bíblica · Volume 001</div>
+        <h1>Introdução ao Antigo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Origem, formação, história, estrutura e mensagem das Escrituras Hebraicas</p><p>EDITORA ATALAIA</p><p>Proclamando a Verdade. Formando Discípulos.</p><p>Código editorial: ATB-001</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>1 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="1">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Apresentação da Editora</h1>
+        <div class="gold-rule"></div>
+        <p>A Editora Atalaia apresenta a Biblioteca Bíblica como uma coleção destinada ao estudo organizado das Sagradas Escrituras, com atenção ao texto bíblico, ao contexto histórico, à formação literária e à mensagem teológica.</p><p>Esta obra foi concebida para estudantes da Bíblia, professores da Escola Bíblica Atalaia, pregadores, líderes e leitores que desejam compreender melhor a origem, a estrutura e a relevância do Antigo Testamento.</p><p>O lema editorial é: Proclamando a Verdade. Formando Discípulos. A proposta é oferecer material didático que estimule a leitura direta das Escrituras, a pesquisa responsável e a formação cristã.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>2 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="2">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Prefácio</h1>
+        <div class="gold-rule"></div>
+        <p>O Antigo Testamento constitui a primeira grande parte da Bíblia cristã e reúne textos fundamentais para compreender a criação, a história de Israel, a aliança, a Lei, a adoração, a sabedoria, a profecia e a esperança messiânica.</p><p>Estudar esses livros exige atenção à diversidade de gêneros, épocas, autores, contextos e tradições de transmissão. A leitura responsável evita tanto a simplificação histórica quanto a interpretação desatenta ao contexto.</p><p>Esta introdução procura apresentar um panorama integrado, reconhecendo as convicções de fé e distinguindo-as, quando necessário, das hipóteses acadêmicas sobre composição, cronologia e história.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>3 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="3">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Introdução geral</h1>
+        <div class="gold-rule"></div>
+        <p>O Antigo Testamento não é uma coleção desorganizada de textos independentes. Seus livros apresentam uma narrativa teológica ampla: Deus como Criador, a humanidade, o pecado, as alianças, a formação de Israel, a monarquia, o exílio, a restauração e a esperança.</p><p>A expressão Antigo Testamento é usada na tradição cristã para designar os escritos que antecedem o Novo Testamento. A Bíblia Hebraica é conhecida no judaísmo como Tanakh, acrônimo formado por Torá, Nevi&#x27;im e Ketuvim — Lei, Profetas e Escritos.</p><p>A organização e a contagem dos livros variam entre tradições judaicas e cristãs. Esta obra segue como referência didática a organização protestante de 39 livros, assinalando diferenças canônicas relevantes.</p><p>O estudo combina leitura bíblica, história do antigo Oriente Próximo, geografia, literatura, teologia e recepção cristã. Datas e reconstruções históricas são apresentadas como aproximadas quando há debate.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>4 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="4">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Objetivos da obra e orientações para o estudo</h1>
+        <div class="gold-rule"></div>
+        <p>Objetivos: compreender o significado do Antigo Testamento; conhecer sua formação e transmissão; situar Israel no antigo Oriente Próximo; identificar a estrutura e a mensagem dos livros; estudar as alianças e a esperança messiânica; e relacionar os Testamentos sem apagar o contexto original.</p><p>Leia as passagens bíblicas indicadas em sua própria Bíblia. Observe quem fala, a quem se dirige, em que situação e com qual propósito. Compare traduções quando necessário e consulte obras de referência.</p><p>Distinga três níveis de afirmação: o que o texto bíblico declara; o que a tradição judaica ou cristã desenvolveu; e o que a pesquisa histórica ou arqueológica propõe. Essa distinção torna o estudo mais honesto e proveitoso.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>5 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="5">
+      <div class="page-inner">
+        <div class="running">Parte I — Fundamentos do Antigo Testamento</div>
+        <h1>O que é o Antigo Testamento?</h1>
+        <div class="gold-rule"></div>
+        <p>O Antigo Testamento é a coleção de escritos sagrados que, na Bíblia cristã, antecede o Novo Testamento. Nele encontramos a Torá, os livros históricos, a poesia e a sabedoria, além dos escritos proféticos.</p><p>Na Bíblia Hebraica, o conjunto é chamado Tanakh: Torá (Lei ou Instrução), Nevi&#x27;im (Profetas) e Ketuvim (Escritos). A divisão cristã em Lei, Históricos, Poéticos e Proféticos é uma organização editorial diferente, não um corpus completamente distinto.</p><p>A palavra testamento está relacionada à ideia de aliança. O Antigo Testamento contém o testemunho da relação de Deus com a criação e, de modo especial, com Israel. A expressão não significa que esses escritos perderam seu valor ou foram simplesmente descartados.</p><p>Jesus e os primeiros discípulos receberam as Escrituras de Israel como Palavra sagrada. O Novo Testamento as cita, interpreta e relaciona à pessoa e à obra de Cristo. A leitura cristã deve reconhecer tanto essa relação canônica quanto o sentido histórico-literário dos textos.</p><p>A revelação é apresentada progressivamente na história bíblica. Isso não significa que Deus mude de caráter, mas que seus propósitos são conhecidos ao longo de acontecimentos, alianças, promessas e palavras proféticas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>6 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="6">
+      <div class="page-inner">
+        <div class="running">Parte I — Fundamentos do Antigo Testamento</div>
+        <h1>A origem e a formação das Escrituras</h1>
+        <div class="gold-rule"></div>
+        <p>A tradição bíblica apresenta Deus como aquele que se revela e chama pessoas para transmitir sua Palavra. A comunicação da fé ocorreu em ambientes familiares, comunitários, cultuais e nacionais, envolvendo memória, ensino oral e registro escrito.</p><p>Antes da circulação de códices e livros encadernados, o mundo antigo utilizava diferentes suportes: tábuas de argila, papiro, pergaminho, óstracos, pedra e metal. Cada material tinha usos, custos e condições de conservação próprios.</p><p>Os sistemas de escrita do antigo Oriente Próximo incluíam a escrita cuneiforme, os hieróglifos egípcios e sistemas alfabéticos. O desenvolvimento e a difusão dos alfabetos semíticos foram processos históricos graduais; não devem ser reduzidos a uma única invenção isolada.</p><p>Escribas copiavam, organizavam e preservavam documentos. A transmissão manuscrita envolvia trabalho especializado e, como em toda tradição textual antiga, podia produzir variantes de cópia. A crítica textual compara testemunhos para avaliar a forma mais antiga recuperável.</p><p>Entre os testemunhos importantes estão os Manuscritos do Mar Morto, o Texto Massorético, a tradição da Septuaginta grega e o Pentateuco Samaritano. A Septuaginta é uma coleção de traduções gregas produzidas em épocas diferentes, com variações entre livros e manuscritos.</p><p>A tradição atribui a Moisés a escrita de partes da Lei, conforme testemunhos do próprio Pentateuco. A investigação acadêmica também debate os processos de composição, edição e transmissão dos livros. Convicção religiosa e reconstrução histórica devem ser distinguidas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>7 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="7">
+      <div class="page-inner">
+        <div class="running">Parte I — Fundamentos do Antigo Testamento</div>
+        <h1>O cânon do Antigo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Cânon designa a coleção de escritos reconhecidos como normativos e sagrados por uma comunidade de fé. O reconhecimento canônico ocorreu ao longo de processos históricos, litúrgicos, comunitários e teológicos.</p><p>A Bíblia Hebraica organiza seus livros em três grandes divisões: Torá, Profetas e Escritos. O Tanakh contém 24 livros na contagem judaica, correspondentes ao mesmo corpus básico dos 39 livros do Antigo Testamento protestante, agrupados e ordenados de modo diferente.</p><p>As tradições cristãs não apresentam exatamente a mesma lista. O cânon protestante possui 39 livros no Antigo Testamento; o cânon católico geralmente conta 46; as tradições ortodoxas apresentam variações entre si.</p><p>A Septuaginta foi importante para comunidades judaicas de língua grega e para os primeiros cristãos. Entretanto, não deve ser descrita como uma edição única, fechada e imutável de um cânon uniforme.</p><p>Os termos apócrifo e deuterocanônico dependem da tradição que os utiliza. Livros aceitos como Escritura por algumas igrejas podem ser classificados de modo diferente por outras. O estudo deve explicar a perspectiva adotada sem caricaturar as demais.</p><p>É importante distinguir a história do reconhecimento dos livros da convicção teológica de que esses escritos são inspirados. A hipótese de um concílio único que teria encerrado definitivamente o cânon judaico em Jâmnia não representa adequadamente a complexidade histórica.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>8 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="8">
+      <div class="page-inner">
+        <div class="running">Parte I — Fundamentos do Antigo Testamento</div>
+        <h1>Os idiomas do Antigo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>A maior parte do Antigo Testamento foi escrita em hebraico bíblico. Algumas seções foram registradas em aramaico, língua amplamente utilizada no antigo Oriente Próximo, especialmente em períodos posteriores.</p><p>O hebraico pertence ao grupo das línguas semíticas do noroeste. Sua escrita antiga utilizava consoantes; os sinais vocálicos massoréticos foram acrescentados muitos séculos depois, como auxílio à leitura e à preservação da tradição de pronúncia.</p><p>O aramaico aparece, entre outros lugares, em partes de Esdras e Daniel e em uma expressão de Jeremias. O contato entre hebraico e aramaico reflete mudanças políticas, culturais e linguísticas vividas por Israel e Judá.</p><p>A Septuaginta traduz os escritos hebraicos para o grego em diferentes momentos. A comparação entre hebraico, aramaico, grego e outras versões antigas ajuda a compreender variantes textuais e escolhas de tradução.</p><p>Estudar os idiomas originais não é requisito para toda leitura devocional, mas oferece ferramentas importantes para professores, tradutores e pesquisadores. Léxicos e gramáticas devem ser usados com atenção ao contexto, pois uma palavra pode assumir sentidos diferentes conforme a passagem.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>9 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="9">
+      <div class="page-inner">
+        <div class="running">Parte II — O mundo do Antigo Testamento</div>
+        <h1>Geografia bíblica</h1>
+        <div class="gold-rule"></div>
+        <p>A geografia bíblica ajuda a compreender deslocamentos, guerras, rotas comerciais, agricultura, fronteiras e relações entre povos. A terra de Israel ocupava uma posição estratégica entre o Egito, a Síria-Mesopotâmia e a Arábia.</p><p>Regiões como Canaã, Galileia, Samaria, Judeia, Neguebe, vale do Jordão, planície costeira e montanhas centrais apresentam características distintas. Clima, relevo e disponibilidade de água influenciavam a ocupação humana.</p><p>Rios e mares têm importância narrativa e econômica: o Nilo no Egito; o Tigre e o Eufrates na Mesopotâmia; o Jordão, o mar da Galileia, o mar Morto e o Mediterrâneo na geografia de Israel.</p><p>Cidades como Jerusalém, Hebrom, Siquém, Betel, Samaria, Jericó, Damasco, Nínive, Babilônia e Tiro aparecem em diferentes contextos. Suas identificações arqueológicas e mudanças de nome devem ser verificadas em atlas especializados.</p><p>Mapas bíblicos são instrumentos de estudo, não provas autônomas de cada acontecimento. A localização de alguns sítios e a correspondência entre nomes antigos e modernos permanecem discutidas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>10 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="10">
+      <div class="page-inner">
+        <div class="running">Parte II — O mundo do Antigo Testamento</div>
+        <h1>Povos e civilizações do mundo antigo</h1>
+        <div class="gold-rule"></div>
+        <p>Israel viveu em contato com civilizações que influenciaram a política, o comércio, a guerra e a cultura do antigo Oriente Próximo. Entre elas estavam sumérios, acádios, babilônios, assírios, egípcios, cananeus, fenícios, arameus, filisteus e persas.</p><p>Os sumérios desenvolveram cidades e sistemas administrativos na Mesopotâmia. O Império Acádio, associado a Sargão, floresceu no terceiro milênio a.C. Babilônia tornou-se centro político e cultural em diferentes períodos; Hamurábi é tradicionalmente situado no século XVIII a.C.</p><p>O Egito exerceu influência sobre Canaã e aparece em narrativas patriarcais, no Êxodo e nas relações diplomáticas e militares dos reinos israelitas. A cronologia exata do Êxodo é debatida entre pesquisadores.</p><p>Os assírios expandiram seu império pelo Levante. Samaria caiu em 722/721 a.C. Jerusalém foi sitiada por Senaqueribe em 701 a.C., mas não foi conquistada. A leitura bíblica desse episódio aparece em 2 Reis 18–19 e Isaías 36–37.</p><p>Nabucodonosor II governou a Babilônia entre 605 e 562 a.C. Jerusalém foi destruída em 586 a.C. Ciro, rei persa, conquistou Babilônia em 539 a.C.; a política persa permitiu o retorno de grupos deportados.</p><p>Os filisteus são associados aos movimentos dos Povos do Mar, embora detalhes de sua origem e formação sejam debatidos. A história dos samaritanos também é complexa e não deve ser reduzida a uma simples substituição populacional.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>11 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="11">
+      <div class="page-inner">
+        <div class="running">Parte II — O mundo do Antigo Testamento</div>
+        <h1>Cultura, religião e sociedade</h1>
+        <div class="gold-rule"></div>
+        <p>A sociedade israelita era organizada em famílias, clãs e tribos. A casa constituía unidade econômica e social; herança, parentesco, casamento e proteção dos vulneráveis tinham importância decisiva.</p><p>A economia combinava agricultura, criação de animais, pesca, artesanato e comércio. Cereais, uvas, azeitonas e rebanhos eram fundamentais. As estações agrícolas dependiam das chuvas e variavam conforme a região.</p><p>O mundo antigo era marcado por estruturas patriarcais e hierarquias sociais. A legislação bíblica contém orientações relativas a estrangeiros, viúvas, órfãos, pobres, servos e trabalhadores, que devem ser estudadas em seu contexto histórico e literário.</p><p>Israel conviveu com práticas religiosas de povos vizinhos, incluindo cultos a divindades como Baal e Aserá. Os profetas denunciaram a idolatria e a assimilação de cultos incompatíveis com a aliança de Israel com YHWH.</p><p>Levítico 23 apresenta as festas bíblicas: Páscoa, Pães Asmos, Primícias, Semanas, Trombetas, Dia da Expiação e Tabernáculos. A associação de Shavuot à entrega da Torá pertence à tradição judaica posterior e não é explicitada como motivo da festa no texto de Levítico.</p><p>O sábado é apresentado em Êxodo 31 como sinal da aliança mosaica; a circuncisão é sinal da aliança abraâmica em Gênesis 17. Os sacerdotes descendiam de Arão, enquanto outros levitas exerciam funções auxiliares.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>12 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="12">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>O período patriarcal</h1>
+        <div class="gold-rule"></div>
+        <p>Gênesis 1–11 apresenta a criação, a humanidade, a queda, o dilúvio e Babel como quadro inicial da história bíblica. A narrativa passa então a focalizar Abraão e sua família.</p><p>Abraão é chamado a deixar sua terra e recebe promessas de descendência, terra e bênção para as famílias da terra (Gênesis 12; 15; 17). A aliança é reafirmada a Isaque e Jacó.</p><p>Isaque é apresentado como filho da promessa. Jacó, cujo nome é associado a Israel, torna-se pai dos filhos que dão origem às tribos. As narrativas familiares mostram conflitos, reconciliação, favoritismo e providência.</p><p>José é vendido por seus irmãos e levado ao Egito. Sua trajetória culmina em posição de autoridade e na preservação da família durante a fome. A narrativa prepara o cenário para a opressão dos israelitas no Egito.</p><p>A cronologia patriarcal é objeto de debate. Ur dos Caldeus é tradicionalmente identificada com Ur, na Mesopotâmia, mas a datação precisa dos patriarcas não pode ser estabelecida com segurança apenas a partir dos dados bíblicos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>13 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="13">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>O Êxodo e a formação de Israel</h1>
+        <div class="gold-rule"></div>
+        <p>Êxodo começa com a opressão dos israelitas no Egito. Moisés nasce em meio à ameaça contra os meninos hebreus, é preservado e posteriormente recebe o chamado divino no episódio da sarça ardente.</p><p>A narrativa apresenta o confronto entre Moisés e Faraó, as pragas, a instituição da Páscoa e a saída do Egito. A Páscoa torna-se memorial da libertação e sinal de identidade comunitária.</p><p>A travessia do mar e a caminhada no deserto demonstram a dependência de Israel da provisão divina. O povo enfrenta sede, fome, conflitos e murmuração, enquanto recebe orientação e cuidado.</p><p>O Êxodo é central para a memória e a teologia de Israel: Deus é aquele que ouve o clamor, liberta da opressão e estabelece uma aliança com o povo.</p><p>A data do Êxodo e a correlação entre a narrativa e os dados arqueológicos são debatidas. A exposição bíblica deve ser apresentada com fidelidade, sem transformar hipóteses cronológicas em certezas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>14 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="14">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>A Lei e o Tabernáculo</h1>
+        <div class="gold-rule"></div>
+        <p>No Sinai, Israel recebe a aliança mosaica. Êxodo 19 apresenta o povo como propriedade peculiar, reino sacerdotal e nação santa. Êxodo 24 descreve a ratificação da aliança.</p><p>Os Dez Mandamentos constituem núcleo fundamental da instrução divina. A numeração dos mandamentos varia entre tradições judaicas e cristãs. As categorias moral, civil e cerimonial são classificações teológicas posteriores, não divisões expressamente nomeadas no texto da Torá.</p><p>O Tabernáculo é descrito como santuário móvel no qual a presença de Deus estaria no meio do povo. Seus elementos incluem o átrio, altar, lavatório, Lugar Santo, véu e Santo dos Santos.</p><p>A Arca da Aliança ocupa lugar central no santuário. Êxodo e Deuteronômio apresentam instruções e referências aos testemunhos da aliança; Hebreus 9:4 reúne a referência às tábuas, ao maná e à vara de Arão. A relação exata entre os objetos e a Arca deve ser formulada com cuidado.</p><p>O sacerdócio é confiado à linhagem de Arão. Os demais levitas exercem funções de serviço e auxílio. Levítico descreve ofertas e sacrifícios com finalidades distintas, como consagração, comunhão, gratidão, purificação e reparação.</p><p>O sábado é sinal da aliança mosaica em Êxodo 31. As festas anuais organizam a memória da libertação, a gratidão pela colheita e a vida cultual de Israel. O Primeiro Templo foi destruído em 586 a.C.; o Segundo Templo foi concluído tradicionalmente em 516/515 a.C.; a ampliação herodiana ocorreu dentro do período do Segundo Templo.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>15 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="15">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>A conquista e o período dos juízes</h1>
+        <div class="gold-rule"></div>
+        <p>Após a morte de Moisés, Josué assume a liderança. O livro apresenta a travessia do Jordão, a entrada em Canaã, episódios de conquista, a distribuição territorial e a renovação da aliança em Siquém.</p><p>Raabe protege os mensageiros israelitas; Jericó é tomada na narrativa; o episódio de Acã destaca a gravidade da desobediência. A distribuição da terra é apresentada como cumprimento da promessa, embora a formação histórica de Israel em Canaã seja objeto de diferentes modelos acadêmicos.</p><p>O período dos juízes é marcado por ciclos de infidelidade, opressão, clamor e libertação. Otniel, Eúde, Débora e Baraque, Gideão, Jefté e Sansão são alguns dos personagens destacados.</p><p>O livro de Rute apresenta fidelidade familiar, cuidado e resgate. Boaz exerce o papel de resgatador (goel) no contexto da narrativa, e a genealogia liga Rute à linhagem de Davi.</p><p>A expressão &#x27;naqueles dias não havia rei em Israel&#x27; funciona como refrão teológico e literário. A cronologia dos juízes é debatida e alguns períodos podem ter ocorrido em paralelo.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>16 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="16">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>A monarquia unida</h1>
+        <div class="gold-rule"></div>
+        <p>A transição para a monarquia ocorre no contexto da liderança de Samuel e do pedido do povo por um rei. Saul é ungido, mas sua trajetória é marcada por conflitos e desobediência.</p><p>Davi é escolhido e torna-se figura central da história de Israel. Após conflitos com Saul e a consolidação de seu reinado, estabelece Jerusalém como centro político e religioso.</p><p>2 Samuel 7 apresenta a promessa divina à casa de Davi, fundamento da esperança de uma dinastia e da expectativa de um reino duradouro. O texto é posteriormente central para a leitura messiânica.</p><p>Salomão sucede Davi, constrói o Primeiro Templo e amplia a administração e as relações internacionais. Sua sabedoria é celebrada, mas o final de seu reinado também apresenta problemas de idolatria, tributação e tensões políticas.</p><p>A monarquia unida é apresentada como período de centralização, expansão e construção institucional, mas também como preparação para a divisão do reino. As datas exatas dos reinados e possíveis corregências são aproximadas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>17 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="17">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>Os reinos de Israel e Judá</h1>
+        <div class="gold-rule"></div>
+        <p>Após a morte de Salomão, a monarquia se divide. Roboão governa Judá, no sul, e Jeroboão I lidera o reino do norte, Israel. A divisão é associada a tensões políticas e à palavra profética.</p><p>O Reino do Norte teve sucessivas dinastias e instabilidade política. Entre seus reis estão Jeroboão I, Onri, Acabe, Jeú e Jeroboão II. Elias e Eliseu confrontam a idolatria e chamam o povo à fidelidade.</p><p>Judá preservou a dinastia davídica, embora também tenha experimentado reis fiéis e infiéis. Asa, Josafá, Ezequias e Josias são associados a reformas; Acaz e Manassés representam momentos de grave infidelidade.</p><p>Profetas como Amós e Oseias denunciaram a injustiça e a idolatria no norte; Isaías e Miqueias atuaram em Judá; Jeremias anunciou o juízo nos últimos anos do reino.</p><p>Samaria caiu diante dos assírios em 722/721 a.C. A campanha de Senaqueribe em 701 a.C. sitiou Jerusalém, mas a cidade não foi conquistada. Nínive caiu em 612 a.C.; Carquemis ocorreu em 605 a.C.</p><p>Jerusalém sofreu deportações, incluindo a de 597 a.C., e foi destruída em 586 a.C. A cronologia dos reis deve ser tratada como aproximada, pois sistemas de contagem, corregências e anos de ascensão produzem diferenças nas tabelas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>18 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="18">
+      <div class="page-inner">
+        <div class="running">Parte III — A história de Israel</div>
+        <h1>O exílio e o retorno</h1>
+        <div class="gold-rule"></div>
+        <p>O exílio babilônico foi resultado de sucessivas crises políticas, religiosas e militares. Deportações ocorreram em diferentes momentos, incluindo 597 a.C.; Jerusalém e o Primeiro Templo foram destruídos em 586 a.C.</p><p>No exílio, os judeus preservaram práticas de identidade, memória e culto. Jeremias orientou os exilados a buscar o bem da cidade onde viviam; Ezequiel transmitiu visões de juízo e restauração.</p><p>Daniel apresenta narrativas de fidelidade em cortes estrangeiras e visões sobre reinos e esperança. A datação e a formação literária do livro são debatidas, devendo-se distinguir o cenário narrativo da discussão acadêmica sobre sua forma final.</p><p>Ciro conquistou Babilônia em 539 a.C. e a política persa permitiu o retorno de povos deportados. O retorno judaico começou tradicionalmente por volta de 538 a.C., com Zorobabel e Josué/Jeshua associados à reorganização da comunidade.</p><p>A reconstrução do Segundo Templo foi incentivada pelos profetas Ageu e Zacarias e concluída tradicionalmente em 516/515 a.C. Esdras promoveu ensino da Lei e Neemias liderou a reconstrução dos muros de Jerusalém.</p><p>Ester retrata a vida judaica na diáspora persa e a origem da festa de Purim. Exílio, diáspora e retorno são realidades relacionadas, mas distintas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>19 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="19">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>O Pentateuco</h1>
+        <div class="gold-rule"></div>
+        <p>O Pentateuco reúne Gênesis, Êxodo, Levítico, Números e Deuteronômio. Na tradição judaica, é a Torá, a instrução fundamental de Israel.</p><p>Gênesis apresenta a criação, os primeiros seres humanos, a queda, o dilúvio, Babel e os patriarcas. O livro estabelece temas de criação, promessa, bênção, descendência e providência.</p><p>Êxodo narra a opressão no Egito, o chamado de Moisés, as pragas, a Páscoa, a libertação e a aliança no Sinai. Também descreve a construção do Tabernáculo.</p><p>Levítico apresenta santidade, sacerdócio, sacrifícios, pureza, festas e ética comunitária. Números acompanha a jornada no deserto, censos, rebeliões e preparação para entrar na terra.</p><p>Deuteronômio reúne discursos de Moisés que renovam a aliança e convocam Israel à fidelidade. O livro enfatiza amar a Deus, ensinar a Lei e escolher a vida.</p><p>Questões sobre autoria e formação do Pentateuco são tratadas de maneiras distintas na tradição religiosa e na pesquisa acadêmica. O estudo deve evitar conclusões simplistas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>20 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="20">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>Livros históricos: conquista e estabelecimento</h1>
+        <div class="gold-rule"></div>
+        <p>Josué, Juízes, Rute, 1 Samuel e 2 Samuel narram a transição da liderança de Moisés para a ocupação da terra, o período dos juízes e o estabelecimento da monarquia davídica.</p><p>Josué apresenta a entrada em Canaã, a travessia do Jordão, Jericó, a distribuição da terra e a renovação da aliança. A interpretação histórica e arqueológica das campanhas é debatida; não há consenso simples que confirme uma campanha militar única e rápida em todos os detalhes.</p><p>Juízes descreve ciclos de apostasia e libertação. Seus personagens incluem Débora e Baraque, Gideão, Jefté e Sansão. A narrativa retrata a deterioração social e espiritual de Israel.</p><p>Rute enfatiza lealdade, providência e resgate familiar. Boaz atua como resgatador e a narrativa conecta a família de Rute à genealogia de Davi.</p><p>1 Samuel apresenta Ana, Samuel, a crise da casa de Eli, a captura da Arca, o reinado de Saul e a unção de Davi. 2 Samuel concentra-se no reinado de Davi, na aliança davídica, nos conflitos familiares e nas consequências de seus pecados.</p><p>Samuel 1 e 2 eram originalmente uma só obra na Bíblia Hebraica. Autoria e formação literária dos livros históricos devem ser discutidas com cautela.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>21 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="21">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>Livros históricos: monarquia e exílio</h1>
+        <div class="gold-rule"></div>
+        <p>1 e 2 Reis acompanham Salomão, a construção do Templo, a divisão do reino, os reis de Israel e Judá, os ministérios proféticos e a queda dos dois reinos.</p><p>1 e 2 Crônicas retomam a história com ênfase na linhagem davídica, no Templo, no culto e nas reformas de Judá. As genealogias conectam a comunidade pós-exílica à história anterior.</p><p>Esdras descreve o retorno, a reconstrução do Templo e a instrução na Lei. Neemias relata a reconstrução dos muros e reformas comunitárias e religiosas.</p><p>Ester situa a experiência judaica na diáspora persa e narra a preservação do povo diante de uma ameaça. A festa de Purim celebra essa memória.</p><p>Esses livros não são apenas registros políticos: interpretam a história à luz da aliança, da fidelidade, da justiça, da adoração e da responsabilidade dos governantes.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>22 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="22">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>Livros poéticos e sapienciais</h1>
+        <div class="gold-rule"></div>
+        <p>Jó, Salmos, Provérbios, Eclesiastes e Cantares apresentam formas poéticas e sapienciais. A poesia hebraica utiliza paralelismo, imagens, ritmo, repetição e linguagem figurada.</p><p>Jó enfrenta a questão do sofrimento do justo e critica explicações simplistas que atribuem toda dor a uma culpa pessoal. O livro conduz o leitor ao reconhecimento dos limites humanos diante da sabedoria divina.</p><p>Salmos reúne orações, louvores, lamentos, ações de graças, cânticos reais e textos de sabedoria. É um livro de oração e adoração para a comunidade de fé.</p><p>Provérbios apresenta instruções para uma vida sábia, com destaque para o temor do Senhor. Eclesiastes reflete sobre a transitoriedade da vida e os limites das realizações humanas.</p><p>Cantares celebra o amor e a beleza do relacionamento humano. Suas interpretações incluem leitura poética literal e leituras alegóricas desenvolvidas em tradições judaicas e cristãs.</p><p>Os livros sapienciais não oferecem fórmulas mecânicas; apresentam reflexão, poesia e formação do caráter.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>23 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="23">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>Profetas Maiores</h1>
+        <div class="gold-rule"></div>
+        <p>A designação Profetas Maiores refere-se principalmente à extensão dos livros, não a uma superioridade espiritual sobre os Profetas Menores. O grupo inclui Isaías, Jeremias, Lamentações, Ezequiel e Daniel.</p><p>Isaías atua no contexto das ameaças assírias e anuncia santidade, juízo, consolo, restauração e esperança. O livro contém textos sobre Emanuel, o rebento de Jessé e o Servo do Senhor. Sua formação literária é objeto de debate.</p><p>Jeremias anuncia o juízo sobre Judá, enfrenta oposição e transmite a promessa da nova aliança (Jeremias 31). Baruque é associado à escrita e transmissão de mensagens do profeta.</p><p>Lamentações expressa o luto pela destruição de Jerusalém. O texto hebraico apresenta poemas com estrutura acróstica; a autoria não é identificada explicitamente no livro, embora a tradição o associe a Jeremias.</p><p>Ezequiel, deportado em 597 a.C., apresenta visões da glória divina, ações simbólicas, denúncia da idolatria, responsabilidade, restauração e a visão do vale de ossos secos. Ezequiel 37 trata primariamente da restauração de Israel.</p><p>Daniel combina narrativas de fidelidade na corte com visões apocalípticas. A tradição situa o cenário no século VI a.C.; a datação da forma final é debatida, com muitas propostas acadêmicas situando-a no século II a.C.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>24 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="24">
+      <div class="page-inner">
+        <div class="running">Parte IV — Os livros do Antigo Testamento</div>
+        <h1>Profetas Menores</h1>
+        <div class="gold-rule"></div>
+        <p>Os Profetas Menores são doze livros relativamente curtos: Oseias, Joel, Amós, Obadias, Jonas, Miqueias, Naum, Habacuque, Sofonias, Ageu, Zacarias e Malaquias. A designação não indica menor importância.</p><p>Oseias usa a imagem do casamento para denunciar a infidelidade de Israel e anunciar o amor persistente de Deus. Joel aborda o Dia do Senhor; sua datação é debatida.</p><p>Amós denuncia injustiça social e culto vazio. Obadias anuncia juízo contra Edom; sua datação é discutida. Jonas apresenta a missão a Nínive e a misericórdia divina, sem que a autoria seja estabelecida com certeza.</p><p>Miqueias denuncia corrupção e anuncia esperança; Naum proclama a queda de Nínive, ocorrida em 612 a.C.; Habacuque questiona a justiça e aprende a viver pela fé; Sofonias anuncia o Dia do Senhor.</p><p>Ageu e Zacarias atuam no contexto da reconstrução do Segundo Templo, por volta de 520 a.C. Zacarias 1–8 e 9–14 apresentam diferenças literárias que motivam debates sobre unidade e formação.</p><p>Malaquias confronta negligência cultual e injustiça e anuncia a vinda do mensageiro. A data exata do livro pós-exílico é discutida.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>25 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="25">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>Deus e sua revelação</h1>
+        <div class="gold-rule"></div>
+        <p>O Antigo Testamento apresenta Deus como Criador, único, pessoal, santo, justo, misericordioso, fiel e soberano. Deus não é parte da criação, mas aquele de quem toda a vida depende.</p><p>Entre os nomes e títulos divinos estão Elohim, YHWH, Adonai, El Shaddai, El Elyon, El Olam, El Roi, Yahweh Yireh, Yahweh Nissi, Yahweh Shalom, Yahweh Tsidkenu, Yahweh Sabaoth, Qadosh Israel, Tsur e Goel. Nem todas essas expressões funcionam do mesmo modo gramatical ou teológico.</p><p>A pronúncia antiga de YHWH não é conhecida com certeza. Yahweh é uma reconstrução acadêmica amplamente utilizada; Jeová é uma forma tradicional posterior. Elohim tem forma morfológica plural, mas quando se refere ao Deus de Israel costuma concordar com verbo singular.</p><p>Deus se revela pela criação, pela história, pela Palavra, por sonhos e visões, por mensageiros e pelo ministério profético. A revelação acompanha a história dos patriarcas, do Êxodo, do Sinai, da monarquia, do exílio e do retorno.</p><p>Inspiração, revelação e iluminação são conceitos relacionados, mas distintos. A leitura cristã reconhece a relação entre a revelação do Antigo Testamento e sua compreensão à luz de Jesus Cristo, sem usar um único detalhe lexical como prova isolada de doutrinas posteriores.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>26 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="26">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>A criação e a humanidade</h1>
+        <div class="gold-rule"></div>
+        <p>Gênesis 1–3 apresenta Deus como Criador de todas as coisas e descreve a humanidade como criatura dotada de dignidade e responsabilidade. O ser humano é criado à imagem e semelhança de Deus (Gênesis 1:26–27).</p><p>Gênesis 1 e 2 apresentam perspectivas complementares sobre a criação, com ênfases literárias distintas. A palavra hebraica yom significa dia, mas sua interpretação em Gênesis 1 é objeto de diferentes leituras cristãs; não se deve impor uma única posição como consenso universal.</p><p>A imagem de Deus tem sido compreendida em termos relacionais, representativos e vocacionais. Homem e mulher compartilham dignidade diante do Criador e recebem responsabilidade pelo cuidado da criação.</p><p>No Éden, o trabalho é apresentado como parte da vocação humana. A tentação e a desobediência rompem a confiança, introduzem vergonha e medo e afetam a relação com Deus, com o próximo e com a terra.</p><p>Gênesis 3:15 é frequentemente lido na tradição cristã como primeiro anúncio da vitória sobre o mal, embora sua interpretação deva considerar também o contexto imediato do texto. A serpente é apresentada em Gênesis como criatura astuta; sua identificação com Satanás é explicitada na leitura canônica cristã posterior, como em Apocalipse 12:9.</p><p>Gênesis 4–11 descreve a expansão da violência, o dilúvio e Babel. O Novo Testamento relaciona Adão e Cristo, especialmente em Romanos 5 e 1 Coríntios 15, e apresenta Cristo como princípio da nova criação.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>27 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="27">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>As alianças bíblicas</h1>
+        <div class="gold-rule"></div>
+        <p>Aliança traduz o hebraico berit e, em contextos gregos, o termo diathēkē. As alianças bíblicas envolvem iniciativa divina, promessas, responsabilidades, sinais e fidelidade.</p><p>A aliança com Noé enfatiza a preservação da criação e da vida; o arco nas nuvens é apresentado como sinal. A aliança com Abraão inclui descendência, terra e bênção para as nações; a circuncisão é seu sinal em Gênesis 17.</p><p>A aliança mosaica é estabelecida no Sinai. Israel é chamado a viver como povo santo, e a Lei organiza sua vida comunitária e cultual. O sábado aparece como sinal dessa aliança em Êxodo 31.</p><p>A aliança davídica, em 2 Samuel 7, apresenta a promessa de uma casa, descendência e reino. A tradição judaica e cristã desenvolveu diferentes expectativas em torno dessa promessa, incluindo a esperança messiânica.</p><p>Jeremias 31 e Ezequiel 36 anunciam transformação interior, perdão e renovação. O Novo Testamento relaciona a nova aliança à obra de Jesus, especialmente na última ceia e na carta aos Hebreus.</p><p>As tradições cristãs divergem sobre a relação entre Israel e Igreja, a continuidade das alianças e a interpretação da Lei. Teologia da aliança e dispensacionalismo devem ser apresentados com precisão, sem caricaturas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>28 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="28">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>O sistema sacrificial e a adoração</h1>
+        <div class="gold-rule"></div>
+        <p>O culto do Antigo Testamento inclui sacrifícios, ofertas, oração, música, festas, leitura da Lei, peregrinações e serviço sacerdotal. O Tabernáculo e, posteriormente, o Templo organizavam a adoração comunitária.</p><p>Levítico 1–7 descreve diferentes ofertas: holocausto, oferta de cereais, oferta pacífica ou de comunhão, oferta pelo pecado ou purificação e oferta pela culpa ou reparação. As nomenclaturas variam conforme as traduções.</p><p>Essas ofertas não tinham todas a mesma função. Podiam expressar consagração, gratidão, comunhão, purificação, expiação ou reparação. Reduzir todo o sistema a uma única função obscurece a diversidade do texto.</p><p>Levítico 16 descreve o Dia da Expiação. Levítico 17:11 relaciona o sangue à vida e à expiação. O sacerdócio era exercido pelos descendentes de Arão; os demais levitas desempenhavam funções auxiliares.</p><p>Os profetas denunciaram o ritual desacompanhado de justiça, misericórdia e obediência (Isaías 1; Amós 5; Miqueias 6; Oseias 6:6). A crítica profética não elimina a adoração, mas confronta sua corrupção.</p><p>A carta aos Hebreus relaciona o sistema sacrificial à obra de Cristo, interpretada como sacrifício definitivo. Romanos 12:1 utiliza a imagem do sacrifício para falar da vida oferecida a Deus.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>29 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="29">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>A esperança messiânica</h1>
+        <div class="gold-rule"></div>
+        <p>Messias deriva do hebraico mashiach, ungido. No Antigo Testamento, reis, sacerdotes e outros agentes podiam ser ungidos. A expectativa messiânica desenvolveu-se em torno de promessas de governo justo, restauração e paz.</p><p>As promessas a Abraão e a Judá, a aliança davídica e textos como Salmos 2, 72, 89, 110 e 132 contribuíram para a esperança de um rei escolhido por Deus.</p><p>Textos proféticos associados à esperança incluem Isaías 7:14; 9:1–7; 11:1–10; 42; 49; 50; 52–53; Jeremias 23:5–6; Ezequiel 34; Daniel 7:13–14; Miqueias 5:2; Zacarias 9:9 e Malaquias 3:1.</p><p>As imagens do Servo do Senhor, Filho do Homem, Pastor, Renovo e Rei justo apresentam dimensões diferentes da esperança. No período do Segundo Templo havia diversidade de expectativas judaicas, não uma única concepção messiânica uniforme.</p><p>A fé cristã identifica Jesus como o Messias e interpreta sua vida, morte, ressurreição e reinado à luz dessas promessas. Uma leitura responsável distingue o sentido histórico original dos textos e sua recepção cristológica no conjunto das Escrituras.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>30 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="30">
+      <div class="page-inner">
+        <div class="running">Parte V — A mensagem teológica do Antigo Testamento</div>
+        <h1>A mensagem profética</h1>
+        <div class="gold-rule"></div>
+        <p>Profecia não é apenas previsão do futuro. O profeta anuncia a Palavra de Deus, interpreta a situação do povo à luz da aliança e convoca à fidelidade, justiça e arrependimento.</p><p>Os profetas denunciaram idolatria, corrupção, exploração dos pobres, injustiça judicial e culto vazio. Amós, Miqueias e Isaías enfatizam a justiça; Elias confronta o culto a Baal; Jeremias e Ezequiel denunciam a infidelidade da comunidade.</p><p>A mensagem profética inclui juízo contra Israel, Judá e nações estrangeiras. A queda de Samaria em 722/721 a.C. e a destruição de Jerusalém em 586 a.C. são marcos históricos centrais.</p><p>Os profetas também anunciam restauração, remanescente, nova aliança e esperança messiânica. O Dia do Senhor pode expressar juízo e, em determinados contextos, libertação e restauração.</p><p>A interpretação exige atenção ao gênero, ao contexto histórico, ao destinatário e ao cumprimento. Não se deve transformar cada imagem profética em previsão direta de um acontecimento moderno nem fazer especulações escatológicas sem base textual.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>31 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="31">
+      <div class="page-inner">
+        <div class="running">Parte VI — O Antigo Testamento e a fé cristã</div>
+        <h1>A relação entre o Antigo e o Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>O Antigo e o Novo Testamento formam, na Bíblia cristã, uma unidade marcada por continuidade e desenvolvimento. O Antigo Testamento era a Escritura de Jesus e dos primeiros discípulos.</p><p>Lucas 24:27 e 44–47 apresenta Jesus interpretando Moisés, os Profetas e os Salmos em relação à sua missão. O Novo Testamento cita e alude frequentemente aos escritos de Israel, por vezes seguindo formulações da Septuaginta.</p><p>A relação entre Lei e Evangelho não deve ser reduzida à ideia de que no Antigo Testamento a salvação era por obras e no Novo pela graça. A graça divina já está presente na história de Israel; o Novo Testamento interpreta a obra de Cristo como cumprimento e renovação.</p><p>Temas como criação, pecado, promessa, aliança, sacerdócio, sacrifício, Templo, povo de Deus e Reino atravessam os dois Testamentos. A carta aos Hebreus desenvolve a relação entre o sacerdócio e o sacrifício de Cristo.</p><p>Romanos 9–11, Gálatas 3 e Efésios 2 são textos importantes para estudar Israel, as nações e a Igreja. As tradições cristãs apresentam leituras diferentes; deve-se evitar afirmações simplistas de substituição ou continuidade sem explicar os argumentos.</p><p>Ler o Antigo Testamento à luz de Cristo não significa apagar seu contexto histórico original. A interpretação cristã deve respeitar o texto e, ao mesmo tempo, considerar sua posição no cânon.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>32 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="32">
+      <div class="page-inner">
+        <div class="running">Parte VI — O Antigo Testamento e a fé cristã</div>
+        <h1>A autoridade e a atualidade do Antigo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>A autoridade das Escrituras está relacionada à autoridade de Deus. A tradição cristã entende os escritos bíblicos como inspirados, reconhecendo a participação de autores humanos em contextos históricos e literários concretos.</p><p>2 Timóteo 3:16 utiliza o termo theopneustos, frequentemente traduzido como inspirado por Deus. A inspiração não elimina os estilos, vocabulários, gêneros e circunstâncias dos escritores.</p><p>A transmissão textual envolveu escribas, manuscritos e tradições como o Texto Massorético, os Manuscritos do Mar Morto e a Septuaginta. A crítica textual compara testemunhos para avaliar variantes.</p><p>A atualidade do Antigo Testamento aparece em sua contribuição para a doutrina, a ética, a oração, a sabedoria, a adoração, a missão e a compreensão da história da redenção.</p><p>A aplicação da Lei mosaica exige atenção à aliança, ao contexto e à relação com o Novo Testamento. Atos 15 é um texto importante para compreender o debate da Igreja primitiva sobre a inclusão dos gentios.</p><p>Uma leitura responsável evita tanto rejeitar o Antigo Testamento quanto utilizá-lo de modo descontextualizado. O estudo deve combinar reverência, pesquisa, humildade e atenção ao conjunto das Escrituras.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>33 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="33">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Glossário de termos teológicos e bíblicos</h1>
+        <div class="gold-rule"></div>
+        <p>Aliança: compromisso relacional estabelecido por Deus, com promessas e responsabilidades. Cânon: coleção de escritos reconhecidos como normativos por uma comunidade de fé. Exegese: interpretação que busca compreender o sentido de um texto em seu contexto.</p><p>Berit: termo hebraico geralmente traduzido como aliança. Diathēkē: termo grego usado no Novo Testamento para aliança ou testamento, conforme o contexto. Tanakh: designação judaica da Bíblia Hebraica, formada por Torá, Nevi&#x27;im e Ketuvim.</p><p>Imago Dei: expressão latina para imagem de Deus. Septuaginta: tradição de traduções gregas dos escritos hebraicos e aramaicos. Texto Massorético: tradição textual hebraica preservada pelos massoretas.</p><p>Goel: resgatador ou parente responsável por exercer determinadas obrigações familiares. Mashiach: ungido; origem do termo Messias. Navi: profeta, aquele que anuncia uma mensagem divina.</p><p>Holocausto: oferta inteiramente queimada. Expiação: conceito ligado à remoção ou tratamento do pecado e da impureza, conforme o contexto. Diáspora: dispersão de comunidades judaicas fora da terra de Israel.</p><p>Este glossário é seletivo e deve ser consultado considerando o contexto bíblico e as diferenças de uso entre tradições religiosas e estudos acadêmicos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>34 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="34">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Cronologia geral do Antigo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>As datas do período patriarcal, do Êxodo e da conquista de Canaã são objeto de debate. Por isso, a cronologia deve distinguir datas tradicionais, propostas acadêmicas e marcos confirmados por fontes externas.</p><p>Terceiro e segundo milênios a.C.: desenvolvimento de sociedades urbanas no antigo Oriente Próximo; contextos culturais associados às narrativas patriarcais.</p><p>Por volta dos séculos XIII–XII a.C.: diferentes modelos situam nesse intervalo processos relacionados ao Êxodo e à formação de Israel, mas não há consenso cronológico.</p><p>Por volta de 1050–1000 a.C.: período tradicionalmente associado à transição para a monarquia; Saul, Davi e Salomão são situados aproximadamente entre os séculos XI e X a.C.</p><p>Por volta de 930 a.C.: divisão da monarquia em Israel e Judá, segundo cronologia convencional aproximada. 722/721 a.C.: queda de Samaria. 701 a.C.: campanha de Senaqueribe contra Judá.</p><p>612 a.C.: queda de Nínive. 605 a.C.: batalha de Carquemis. 597 a.C.: deportação de Jerusalém. 586 a.C.: destruição de Jerusalém e do Primeiro Templo.</p><p>539 a.C.: conquista persa da Babilônia por Ciro. Por volta de 538 a.C.: início tradicional do retorno judaico. 516/515 a.C.: conclusão tradicional do Segundo Templo. 520 a.C.: ministérios de Ageu e Zacarias no contexto da reconstrução.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>35 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="35">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Mapas e quadros históricos</h1>
+        <div class="gold-rule"></div>
+        <p>Mapa 1 — Crescente Fértil: Egito, Levante, Mesopotâmia e principais corredores de circulação. Mapa 2 — Canaã e as regiões de Israel: planície costeira, montanhas centrais, vale do Jordão, Galileia, Samaria, Judeia e Neguebe.</p><p>Mapa 3 — Rotas patriarcais: Mesopotâmia, Harã, Canaã e Egito, conforme a geografia das narrativas de Gênesis. Mapa 4 — Êxodo e deserto: itinerários apresentados em Êxodo e Números, lembrando que a rota exata é debatida.</p><p>Mapa 5 — Divisão dos reinos: Israel ao norte e Judá ao sul. Mapa 6 — Impérios e exílio: expansão assíria, domínio babilônico e Império Persa.</p><p>Quadro histórico: patriarcas; Êxodo e Sinai; conquista e juízes; monarquia unida; reinos divididos; exílio; retorno e período persa.</p><p>Os mapas desta edição devem ser tratados como material cartográfico de apoio. Localizações e itinerários discutidos precisam de legenda e nota metodológica; não se deve representar como certo aquilo que permanece hipotético.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>36 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="36">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Tabelas dos reis de Israel e Judá</h1>
+        <div class="gold-rule"></div>
+        <p>Monarquia unida: Saul, Davi e Salomão. Após Salomão, a monarquia se divide em Reino do Norte (Israel) e Reino do Sul (Judá), por volta de 930 a.C., segundo cronologia convencional.</p><p>Reis do Norte: Jeroboão I, Nadabe, Baasa, Elá, Zinri, Onri, Acabe, Acazias, Jorão, Jeú, Jeoacaz, Jeoás, Jeroboão II, Zacarias, Salum, Menaém, Pecaías, Peca e Oseias.</p><p>Reis de Judá: Roboão, Abias, Asa, Josafá, Jeorão, Acazias, Atalia, Joás, Amazias, Uzias, Jotão, Acaz, Ezequias, Manassés, Amom, Josias, Jeoacaz, Jeoaquim, Joaquim e Zedequias.</p><p>As listas bíblicas apresentam nomes semelhantes e episódios de corregência. Acazias de Israel e Acazias de Judá são personagens distintos. Datas de reinado variam conforme sistemas de contagem e sincronismos.</p><p>A queda de Samaria é tradicionalmente datada em 722/721 a.C.; a destruição de Jerusalém em 586 a.C. Tabelas cronológicas devem ser revisadas com fontes especializadas antes de publicação acadêmica.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>37 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="37">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Quadro cronológico dos profetas</h1>
+        <div class="gold-rule"></div>
+        <p>Antes da monarquia: Abraão é chamado profeta em Gênesis 20:7; Moisés exerce função profética central; Débora é profetisa; Samuel atua na transição para a monarquia. Arão é principalmente apresentado como porta-voz de Moisés, não devendo ser listado sem qualificação como profeta.</p><p>Monarquia unida: Samuel, Natã e Gade aparecem ligados à liderança e à corte de Davi. Outros videntes são mencionados em Crônicas; as designações devem respeitar os termos bíblicos.</p><p>Reino do Norte: Elias e Eliseu confrontam a idolatria; Amós e Oseias denunciam injustiça e infidelidade no século VIII a.C. Jonas é associado a Jeroboão II em 2 Reis 14:25, o que não resolve por si só a data final do livro.</p><p>Judá: Isaías e Miqueias atuam no século VIII a.C.; Sofonias, Naum e Habacuque são situados em contextos próximos ao declínio assírio e à ascensão babilônica, com datas aproximadas.</p><p>Exílio: Jeremias atua antes e durante a queda de Jerusalém; Ezequiel profetiza entre os exilados; Daniel apresenta narrativas e visões no cenário babilônico-persa. Obadias tem datação discutida.</p><p>Pós-exílio: Ageu e Zacarias atuam por volta de 520 a.C.; Malaquias é geralmente situado no período persa tardio, com data exata debatida. A cronologia de Joel também é objeto de ampla discussão.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>38 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="38">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Referências bibliográficas</h1>
+        <div class="gold-rule"></div>
+        <p>Fontes bíblicas: traduções Almeida Revista e Atualizada, Almeida Revista e Corrigida, Nova Almeida Atualizada, Nova Versão Internacional, Nova Tradução na Linguagem de Hoje e Bíblia de Jerusalém. A edição final deve identificar precisamente as versões efetivamente utilizadas.</p><p>Textos e testemunhos antigos: Texto Massorético, Septuaginta, Pentateuco Samaritano, Manuscritos do Mar Morto e versões antigas siríacas e latinas.</p><p>Introduções e teologia do Antigo Testamento: obras de Bill T. Arnold e Bryan E. Beyer; Raymond B. Dillard e Tremper Longman III; Andrew E. Hill e John H. Walton; William S. LaSor, David A. Hubbard e Frederic W. Bush; Brevard S. Childs; Gerhard von Rad; John Goldingay; Paul R. House e Christopher J. H. Wright.</p><p>História e antigo Oriente Próximo: John Bright; Herbert Donner; J. Maxwell Miller e John H. Hayes; Marten Stol; Amélie Kuhrt; Mario Liverani; Marc Van de Mieroop e H. W. F. Saggs.</p><p>Arqueologia e história de Israel: William G. Dever; Israel Finkelstein e Neil Asher Silberman; Amihai Mazar; Anson F. Rainey e R. Steven Notley; K. Lawson Younger Jr.</p><p>Línguas e crítica textual: Brown-Driver-Briggs; Paul Joüon e Takamitsu Muraoka; Kelley; Bruce K. Waltke e M. O&#x27;Connor; Emanuel Tov; Jobes e Silva. Cânon: Roger Beckwith, Timothy Lim e Lee Martin McDonald.</p><p>Comentários e recursos: séries NICOT, Word Biblical Commentary, Anchor Yale Bible, Tyndale e Baker; Bible Odyssey, SBL Handbook of Style, STEP Bible e bibliotecas digitais dos Manuscritos do Mar Morto.</p><p>Nota editorial: conferir título, autor, edição, editora, ano e ISBN de cada obra antes da publicação. Não declarar que uma obra foi consultada diretamente se isso não ocorreu. Corrigir erros de grafia e referências incompletas na revisão final.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>39 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="39">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Índice de passagens bíblicas</h1>
+        <div class="gold-rule"></div>
+        <p>Pentateuco: Gênesis 1–3 (criação e queda); Gênesis 6–9 (dilúvio); Gênesis 12, 15, 17 e 22 (aliança abraâmica); Êxodo 3, 12, 19–24 e 25–40 (chamado, Páscoa, Sinai e Tabernáculo).</p><p>Lei e culto: Levítico 1–7 (ofertas); Levítico 16 (Dia da Expiação); Levítico 17:11 (sangue e vida); Levítico 23 (festas); Êxodo 31 (sábado como sinal da aliança).</p><p>História: Josué 1–6 (entrada e Jericó); Juízes 2 (ciclo dos juízes); 1 Samuel 8–16 (monarquia e Davi); 2 Samuel 7 (aliança davídica); 1 Reis 12 (divisão); 2 Reis 17 e 25 (quedas de Samaria e Jerusalém).</p><p>Poéticos e proféticos: Jó 1–2; Salmos 2, 22, 72 e 110; Provérbios 1; Eclesiastes 1; Isaías 7, 9, 11 e 52–53; Jeremias 31; Ezequiel 36–37; Daniel 7; Miqueias 5; Zacarias 9.</p><p>Relação com o Novo Testamento: Mateus 5:17–20; Lucas 24:27, 44–47; João 1:1–18; Romanos 5 e 9–11; 1 Coríntios 15; Gálatas 3; Efésios 2; Hebreus 8–10; 2 Timóteo 3:16.</p><p>Este índice é seletivo, não uma concordância exaustiva. Na revisão final, cada referência deverá ser confrontada com o conteúdo efetivamente paginado.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>40 / 41</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="40">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Índice remissivo</h1>
+        <div class="gold-rule"></div>
+        <p>Aliança: Abraâmica; davídica; mosaica; nova; noética. Arca da Aliança; Aramaico; Arqueologia; Assíria; Autoridade bíblica; Babilônia; Cânon; Canaã; Ciro; Criação; Crítica textual.</p><p>Daniel; Davi; Diáspora; Êxodo; Exílio; Festas bíblicas; Filisteus; Geografia bíblica; Hebraico; Israel; Jerusalém; Josué; Juízes; Lei; Levitas; Manuscritos do Mar Morto.</p><p>Messias; Monarquia; Moisés; Nabucodonosor II; Nova aliança; Oráculos proféticos; Páscoa; Pentateuco; Persas; Profetas; Reino do Norte; Reino do Sul; Restauração; Sacerdócio; Sacrifícios.</p><p>Salmos; Samaria; Septuaginta; Segundo Templo; Tabernáculo; Tanakh; Templo; Texto Massorético; Torá; Transmissão textual; YHWH.</p><p>Índice de consulta provisório. A paginação e as remissões por página devem ser inseridas após a diagramação definitiva. Remover verbetes que não sejam tratados no volume e conferir a correspondência de cada entrada com os capítulos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-001</span><span>41 / 41</span></footer>
+      </div>
+    </article>
+    </div>
+    <div class="notice"><strong>Nota editorial desta versão:</strong> esta edição foi montada a partir do conteúdo recuperável do projeto e de seus registros editoriais. Ela preserva a sequência dos 36 elementos, mas não deve ser confundida com a transcrição literal integral de todas as mensagens originais. A paginação final, mapas gráficos e revisão bibliográfica ainda exigem conferência editorial.</div>
+  </section>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const toc=[...document.querySelectorAll('.toc-item')];
+let current=0;
+function show(n){
+ current=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((p,i)=>p.classList.toggle('active',i===current));
+ toc.forEach((b,i)=>b.classList.toggle('active',i+1===current));
+ document.getElementById('counter').textContent=(current+1)+' / '+pages.length;
+ document.getElementById('progress').style.width=((current+1)/pages.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===pages.length-1;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.getElementById('print').addEventListener('click',()=>window.print());
+toc.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.target))));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+show(0);
+</script>
+</body>
+</html>

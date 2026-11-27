@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241019">
+<meta name="description" content="Origem, contexto histórico, formação, estrutura e mensagem dos escritos apostólicos">
+<title>ATB-002 — Introdução ao Novo Testamento | Editora Atalaia</title>
+<style>
+:root{--wine:#351421;--wine2:#4b1d2d;--gold:#c7a56a;--paper:#fffdf8;--ink:#292521;--muted:#766d65;--line:#e6dccb}
+*{box-sizing:border-box}
+body{margin:0;background:#171317;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(35,15,25,.97);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;border-bottom:1px solid rgba(199,165,106,.45)}
+.brand{font:600 13px Arial,sans-serif;letter-spacing:.13em;color:#e7d4b1}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{cursor:pointer}
+.ctrl{border:1px solid #8e6e4d;background:#3c1b2a;color:#fff;padding:9px 13px;border-radius:5px;font:13px Arial,sans-serif}
+.ctrl:hover{background:#5a2b3d}
+.ctrl:disabled{opacity:.4;cursor:not-allowed}
+.counter{font:13px Arial,sans-serif;color:#eadfcf;min-width:72px;text-align:center}
+.layout{max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.sidebar{background:#261b22;border:1px solid #59404a;border-radius:8px;padding:16px;height:calc(100vh - 120px);overflow:auto;position:sticky;top:82px;color:#eee}
+.sidebar h2{font:600 13px Arial,sans-serif;letter-spacing:.12em;color:var(--gold);margin:4px 0 14px}
+.toc-item{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:transparent;border:0;border-bottom:1px solid #493640;color:#eee;padding:9px 4px;font:13px Arial,sans-serif;line-height:1.35}
+.toc-item span{color:var(--gold);font-weight:bold;min-width:22px}
+.toc-item:hover,.toc-item.active{color:#f1d7a4;background:#392630}
+.reader{min-width:0}
+.book-shell{background:#392530;padding:18px;border-radius:9px;box-shadow:0 18px 55px #0008}
+.page{display:none;background:var(--paper);min-height:700px;box-shadow:0 3px 18px #0004;padding:clamp(26px,5vw,64px);position:relative}
+.page.active{display:block}
+.page-inner{max-width:760px;margin:0 auto;min-height:590px;display:flex;flex-direction:column}
+.running{font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a6b45;margin-bottom:30px}
+.page h1{font-size:clamp(25px,3.2vw,38px);line-height:1.15;color:var(--wine);margin:0 0 16px;font-weight:normal}
+.gold-rule{height:2px;width:82px;background:var(--gold);margin:0 0 28px}
+.page p{font-size:17px;line-height:1.78;margin:0 0 17px;text-align:justify}
+.page footer{margin-top:auto;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#8a7d70;font:10px Arial,sans-serif;letter-spacing:.08em}
+.cover{background:linear-gradient(145deg,#27101b,#4a1b2d 65%,#241019);color:#f8f0e5;text-align:center;justify-content:center}
+.cover .page-inner{justify-content:center;align-items:center;min-height:600px}
+.cover .running{color:#d8bd8e}
+.cover h1{color:#f3e7d4;font-size:clamp(38px,6vw,64px);max-width:650px;letter-spacing:.02em}
+.cover .gold-rule{width:130px;height:3px;margin:12px auto 32px}
+.cover p{text-align:center;color:#e6d6c2;font-size:18px;max-width:620px}
+.cover p:nth-of-type(2){font:600 14px Arial,sans-serif;letter-spacing:.18em;margin-top:40px}
+.cover footer{width:100%;border-color:#795264;color:#d5c3b0}
+.notice{margin:14px 0 0;background:#fff6e6;border-left:4px solid #b28a4f;padding:12px 15px;color:#4a3d2d;font:13px/1.5 Arial,sans-serif}
+.progress{height:3px;background:#59404a}
+.progress span{display:block;height:100%;background:var(--gold);width:0}
+@media(max-width:800px){
+ .layout{display:block;margin:12px auto}
+ .sidebar{position:relative;top:auto;height:auto;max-height:220px;margin-bottom:14px}
+ .book-shell{padding:7px}
+ .page{min-height:75vh;padding:26px 22px}
+ .page-inner{min-height:68vh}
+ .page p{font-size:16px}
+ .topbar{align-items:flex-start;flex-direction:column}
+ .controls{width:100%;justify-content:space-between}
+}
+@media print{
+ body{background:white}
+ .topbar,.sidebar,.notice{display:none!important}
+ .layout{display:block;margin:0;padding:0}
+ .book-shell{padding:0;background:white;box-shadow:none}
+ .page{display:block!important;page-break-after:always;min-height:0;box-shadow:none;padding:2cm}
+ .page-inner{min-height:24cm}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EDITORA ATALAIA · BIBLIOTECA BÍBLICA</div>
+  <div class="controls">
+    <button class="ctrl" id="prev">← Anterior</button>
+    <span class="counter" id="counter">1 / 44</span>
+    <button class="ctrl" id="next">Próxima →</button>
+    <button class="ctrl" id="print">Imprimir</button>
+  </div>
+</header>
+<div class="progress"><span id="progress"></span></div>
+<main class="layout">
+  <aside class="sidebar">
+    <h2>SUMÁRIO</h2>
+    <button class="toc-item" data-target="1"><span>01</span>Apresentação da Editora</button><button class="toc-item" data-target="2"><span>02</span>Prefácio</button><button class="toc-item" data-target="3"><span>03</span>Introdução geral</button><button class="toc-item" data-target="4"><span>04</span>Objetivos da obra e orientações para o estudo</button><button class="toc-item" data-target="5"><span>05</span>O que é o Novo Testamento?</button><button class="toc-item" data-target="6"><span>06</span>O mundo do Novo Testamento</button><button class="toc-item" data-target="7"><span>07</span>Judaísmo do Segundo Templo</button><button class="toc-item" data-target="8"><span>08</span>Roma, Herodes e a Judeia</button><button class="toc-item" data-target="9"><span>09</span>Línguas, manuscritos e transmissão</button><button class="toc-item" data-target="10"><span>10</span>O cânon do Novo Testamento</button><button class="toc-item" data-target="11"><span>11</span>Os Evangelhos: natureza e propósito</button><button class="toc-item" data-target="12"><span>12</span>O Evangelho segundo Mateus</button><button class="toc-item" data-target="13"><span>13</span>O Evangelho segundo Marcos</button><button class="toc-item" data-target="14"><span>14</span>O Evangelho segundo Lucas</button><button class="toc-item" data-target="15"><span>15</span>O Evangelho segundo João</button><button class="toc-item" data-target="16"><span>16</span>A vida e o ministério de Jesus</button><button class="toc-item" data-target="17"><span>17</span>A paixão, morte e ressurreição</button><button class="toc-item" data-target="18"><span>18</span>Atos dos Apóstolos: estrutura e propósito</button><button class="toc-item" data-target="19"><span>19</span>Pentecostes e a Igreja em Jerusalém</button><button class="toc-item" data-target="20"><span>20</span>Da perseguição à expansão missionária</button><button class="toc-item" data-target="21"><span>21</span>As viagens missionárias de Paulo</button><button class="toc-item" data-target="22"><span>22</span>O Concílio de Jerusalém</button><button class="toc-item" data-target="23"><span>23</span>A carta aos Romanos</button><button class="toc-item" data-target="24"><span>24</span>Coríntios e os desafios da comunidade</button><button class="toc-item" data-target="25"><span>25</span>Gálatas e a liberdade em Cristo</button><button class="toc-item" data-target="26"><span>26</span>Efésios, Filipenses, Colossenses e Filemom</button><button class="toc-item" data-target="27"><span>27</span>As cartas aos Tessalonicenses</button><button class="toc-item" data-target="28"><span>28</span>As cartas pastorais</button><button class="toc-item" data-target="29"><span>29</span>Hebreus</button><button class="toc-item" data-target="30"><span>30</span>Tiago e a fé que se expressa em obras</button><button class="toc-item" data-target="31"><span>31</span>1 e 2 Pedro e Judas</button><button class="toc-item" data-target="32"><span>32</span>As cartas de João</button><button class="toc-item" data-target="33"><span>33</span>Apocalipse: gênero e contexto</button><button class="toc-item" data-target="34"><span>34</span>As sete igrejas e a mensagem às comunidades</button><button class="toc-item" data-target="35"><span>35</span>O conflito, o juízo e a vitória do Cordeiro</button><button class="toc-item" data-target="36"><span>36</span>Novos céus e nova terra</button><button class="toc-item" data-target="37"><span>37</span>A unidade da mensagem do Novo Testamento</button><button class="toc-item" data-target="38"><span>38</span>Como estudar e interpretar o Novo Testamento</button><button class="toc-item" data-target="39"><span>39</span>Glossário de termos bíblicos</button><button class="toc-item" data-target="40"><span>40</span>Panorama cronológico</button><button class="toc-item" data-target="41"><span>41</span>Referências bibliográficas para aprofundamento</button><button class="toc-item" data-target="42"><span>42</span>Índice seletivo de passagens bíblicas</button><button class="toc-item" data-target="43"><span>43</span>Orientações para leitura dos 27 livros</button>
+  </aside>
+  <section class="reader">
+    <div class="book-shell" id="book">
+      
+    <article class="page cover" data-page="0">
+      <div class="page-inner">
+        <div class="running">Biblioteca Bíblica · Volume 002</div>
+        <h1>Introdução ao Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Origem, contexto histórico, formação, estrutura e mensagem dos escritos apostólicos</p><p>EDITORA ATALAIA</p><p>Proclamando a Verdade. Formando Discípulos.</p><p>Código editorial: ATB-002</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>1 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="1">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Apresentação da Editora</h1>
+        <div class="gold-rule"></div>
+        <p>A Editora Atalaia apresenta este volume da Biblioteca Bíblica como material de introdução ao estudo dos escritos do Novo Testamento.</p><p>A obra foi concebida para estudantes das Escrituras, professores, pregadores, líderes e leitores que desejam compreender o contexto, a formação, a estrutura e a mensagem dos 27 livros.</p><p>O lema editorial é: Proclamando a Verdade. Formando Discípulos. O estudo deve conduzir à leitura responsável da Bíblia e à formação cristã.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>2 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="2">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Prefácio</h1>
+        <div class="gold-rule"></div>
+        <p>O Novo Testamento testemunha a pessoa e a obra de Jesus Cristo e a expansão da comunidade que confessou sua morte e ressurreição. Seus escritos nasceram em contextos históricos concretos e foram recebidos pelas igrejas como testemunho apostólico.</p><p>Conhecer o ambiente judaico e greco-romano, os gêneros literários e o processo de transmissão ajuda o leitor a compreender melhor cada livro.</p><p>Este volume oferece um panorama introdutório. Não substitui a leitura direta dos textos bíblicos, o estudo aprofundado nem a consulta a comentários e obras especializadas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>3 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="3">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Introdução geral</h1>
+        <div class="gold-rule"></div>
+        <p>O Novo Testamento contém 27 livros, escritos em grego koiné e preservados por uma tradição manuscrita antiga. Sua organização reúne quatro Evangelhos, Atos, cartas e Apocalipse.</p><p>Os escritos surgiram em diferentes circunstâncias e foram dirigidos a comunidades e pessoas concretas. A mensagem comum é o testemunho de Jesus Cristo e as implicações de sua obra para a fé e a vida.</p><p>Esta introdução combina contexto histórico, panorama literário e leitura teológica, distinguindo informações textuais, tradições e questões debatidas pela pesquisa.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>4 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="4">
+      <div class="page-inner">
+        <div class="running">Elementos pré-textuais</div>
+        <h1>Objetivos da obra e orientações para o estudo</h1>
+        <div class="gold-rule"></div>
+        <p>Objetivos: conhecer o contexto do Novo Testamento; compreender a formação e a transmissão dos escritos; identificar os gêneros e a estrutura dos livros; estudar a mensagem dos Evangelhos, Atos, cartas e Apocalipse; e relacionar doutrina e vida cristã.</p><p>Leia as passagens indicadas em sua própria Bíblia. Observe o contexto imediato e o argumento do livro antes de formular conclusões doutrinárias.</p><p>Quando houver debate histórico ou interpretativo, identifique as diferentes posições e evite apresentar hipóteses como fatos indiscutíveis.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>5 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="5">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>O que é o Novo Testamento?</h1>
+        <div class="gold-rule"></div>
+        <p>O Novo Testamento é a coleção de escritos cristãos que testemunham a vida e a obra de Jesus Cristo, o nascimento e a expansão da Igreja e a instrução apostólica às comunidades cristãs. Sua mensagem está ligada às Escrituras de Israel e à convicção de que, em Jesus, as promessas de Deus alcançam um novo momento de cumprimento.</p><p>A expressão “Novo Testamento” está relacionada à nova aliança anunciada nas Escrituras e interpretada pelos primeiros cristãos à luz da morte e ressurreição de Jesus. A coleção contém narrativas, história, cartas e literatura apocalíptica. Cada gênero exige atenção própria.</p><p>Os 27 livros são tradicionalmente organizados em Evangelhos, Atos dos Apóstolos, cartas paulinas, cartas gerais e Apocalipse. Essa organização ajuda o leitor, mas não substitui a leitura de cada livro em seu contexto.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>6 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="6">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>O mundo do Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>O cenário do Novo Testamento é o mundo mediterrâneo sob forte influência política e cultural de Roma. A Judeia, a Galileia e outras regiões judaicas estavam inseridas em uma realidade marcada por governos locais, presença militar, tributação, comércio e tensões sociais.</p><p>A cultura helenística, difundida desde as conquistas de Alexandre, contribuiu para a circulação do grego koiné, língua amplamente utilizada no comércio e na comunicação entre diferentes povos. O aramaico também era falado em regiões judaicas, enquanto o hebraico permanecia importante na leitura e na vida religiosa.</p><p>Compreender esse ambiente ajuda a interpretar referências a César, governadores, sinagogas, estradas, cidades, escravidão, cidadania e práticas religiosas. O contexto ilumina o texto, mas não deve ser usado para substituir aquilo que o próprio texto afirma.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>7 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="7">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>Judaísmo do Segundo Templo</h1>
+        <div class="gold-rule"></div>
+        <p>O judaísmo do período do Segundo Templo não era uniforme. Havia diferentes correntes, práticas e expectativas sobre a Lei, o Templo, a pureza, a ressurreição e a intervenção futura de Deus. Os Evangelhos refletem debates que pertenciam a esse ambiente plural.</p><p>Fariseus, saduceus, escribas, grupos sacerdotais, comunidades separatistas e movimentos populares não devem ser tratados como blocos idênticos. As fontes antigas apresentam retratos variados e, por vezes, polêmicos dessas correntes.</p><p>O Templo de Jerusalém era centro de culto, peregrinação e identidade. As sinagogas desempenhavam papel importante na leitura das Escrituras e na vida comunitária. Jesus e seus primeiros discípulos viveram dentro desse universo judaico.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>8 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="8">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>Roma, Herodes e a Judeia</h1>
+        <div class="gold-rule"></div>
+        <p>A dominação romana moldou a vida política da região. Herodes, conhecido como o Grande, governou como rei cliente de Roma e promoveu grandes construções, inclusive a ampliação do complexo do Templo. Após sua morte, seus territórios foram divididos entre seus herdeiros.</p><p>A Judeia passou a ser administrada diretamente por representantes romanos em determinados períodos. Pôncio Pilatos é conhecido por fontes antigas e pelo relato da condenação de Jesus. A presença romana, a tributação e as disputas pelo poder compunham o pano de fundo de muitas tensões.</p><p>Os relatos do Novo Testamento devem ser lidos com atenção à cronologia dos governantes e às diferenças entre Galileia, Samaria e Judeia. Nem todos os episódios ocorreram sob a mesma configuração administrativa.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>9 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="9">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>Línguas, manuscritos e transmissão</h1>
+        <div class="gold-rule"></div>
+        <p>O Novo Testamento foi escrito em grego koiné, embora preserve expressões semíticas e referências a um ambiente multilíngue. A transmissão ocorreu por cópias manuscritas, inicialmente em materiais como papiro e, posteriormente, também em pergaminho.</p><p>Os manuscritos existentes apresentam variantes textuais, fenômeno esperado na transmissão manual de textos antigos. A crítica textual compara testemunhos, famílias de manuscritos, citações antigas e versões para avaliar as leituras mais antigas recuperáveis.</p><p>Entre os grandes códices estão o Vaticano, o Sinaítico e o Alexandrino. Nenhum manuscrito original dos autores do Novo Testamento chegou até nós; o conhecimento do texto depende do estudo comparativo dos testemunhos preservados.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>10 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="10">
+      <div class="page-inner">
+        <div class="running">Parte I — Contexto e fundamentos</div>
+        <h1>O cânon do Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Cânon é a coleção de escritos reconhecidos pela Igreja como Escritura normativa. O reconhecimento dos 27 livros ocorreu ao longo de um processo histórico, no qual foram considerados o uso nas comunidades, a ligação apostólica, a coerência com a fé recebida e a ampla recepção eclesial.</p><p>Os escritos não surgiram todos ao mesmo tempo nem foram reunidos em um único ato inicial. Cartas circularam entre igrejas, Evangelhos foram copiados e lidos, e listas de livros testemunham o desenvolvimento do reconhecimento canônico.</p><p>A lista de 27 livros aparece claramente em testemunhos antigos do século IV, embora muitos deles já fossem amplamente utilizados antes. O processo deve ser compreendido historicamente, sem reduzi-lo a uma decisão isolada de um concílio.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>11 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="11">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>Os Evangelhos: natureza e propósito</h1>
+        <div class="gold-rule"></div>
+        <p>Os quatro Evangelhos canônicos — Mateus, Marcos, Lucas e João — apresentam testemunhos sobre Jesus. Não são biografias modernas, mas narrativas teológicas antigas que selecionam e organizam acontecimentos, palavras e sinais para comunicar quem é Jesus e o significado de sua missão.</p><p>Mateus, Marcos e Lucas são chamados sinóticos porque compartilham materiais e uma estrutura narrativa que permitem leitura comparativa. João apresenta organização e ênfases próprias, com discursos e sinais que conduzem o leitor à fé em Jesus como Cristo e Filho de Deus.</p><p>Cada Evangelho deve ser lido como obra completa, observando seu público, estrutura, vocabulário, temas e propósito. Comparar os relatos é útil, mas diferenças de seleção e ênfase não devem ser tratadas automaticamente como contradições.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>12 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="12">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>O Evangelho segundo Mateus</h1>
+        <div class="gold-rule"></div>
+        <p>Mateus apresenta Jesus em relação às Escrituras de Israel, destacando o Reino dos Céus, o cumprimento, a justiça e o discipulado. Sua narrativa inclui cinco grandes discursos, entre eles o Sermão do Monte, que reúne ensinamentos centrais sobre a vida no Reino.</p><p>A genealogia inicial situa Jesus na história de Abraão e Davi. O Evangelho apresenta Jesus como Messias e mestre, confronta interpretações superficiais da Lei e conclui com a ordem de fazer discípulos de todas as nações.</p><p>Textos importantes incluem Mateus 5–7, 13, 18, 24–25 e 28:18–20. A expressão “Reino dos Céus” é característica do livro e deve ser entendida no conjunto de sua mensagem sobre o governo de Deus.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>13 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="13">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>O Evangelho segundo Marcos</h1>
+        <div class="gold-rule"></div>
+        <p>Marcos é marcado por ritmo narrativo intenso e pela apresentação de Jesus em ação. O livro enfatiza autoridade, serviço, conflito, sofrimento e o caminho da cruz. A identidade de Jesus é progressivamente revelada e compreendida pelos discípulos.</p><p>A confissão de Pedro em Marcos 8:27–30 ocupa posição decisiva. A partir desse ponto, Jesus ensina que o Filho do Homem deve sofrer, ser rejeitado, morrer e ressuscitar. O discipulado é apresentado como caminho de renúncia e serviço.</p><p>Marcos 10:45 resume uma dimensão central da missão de Jesus: servir e dar a vida em resgate por muitos. O leitor é convidado a reconhecer o Messias não segundo expectativas de poder humano, mas à luz da cruz.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>14 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="14">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>O Evangelho segundo Lucas</h1>
+        <div class="gold-rule"></div>
+        <p>Lucas apresenta uma narrativa ordenada que destaca a ação do Espírito Santo, a oração, a alegria, a misericórdia e a salvação oferecida a pessoas de diferentes condições sociais. Pobres, mulheres, estrangeiros e marginalizados recebem atenção especial.</p><p>O livro contém parábolas conhecidas, como o bom samaritano e o filho pródigo. A viagem de Jesus a Jerusalém ocupa parte extensa da narrativa e conduz aos acontecimentos da paixão, ressurreição e ascensão.</p><p>Lucas inicia uma obra em dois volumes, continuada em Atos. Lucas 4:16–21 apresenta um programa para o ministério de Jesus, enquanto Lucas 24 destaca a necessidade de compreender sua missão à luz das Escrituras.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>15 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="15">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>O Evangelho segundo João</h1>
+        <div class="gold-rule"></div>
+        <p>João declara seu propósito: conduzir o leitor à fé em Jesus como Cristo e Filho de Deus, para que tenha vida em seu nome. O Evangelho organiza muitos episódios em torno de sinais, diálogos e discursos que revelam a identidade de Jesus.</p><p>O prólogo apresenta o Verbo que estava com Deus e era Deus, e que se fez carne. Ao longo do livro, Jesus utiliza imagens como pão da vida, luz do mundo, porta, bom pastor, ressurreição e vida, caminho, verdade e vida, e videira verdadeira.</p><p>João 20:30–31 explicita o propósito do livro. A leitura deve observar a relação entre sinais e fé, a linguagem simbólica, as festas judaicas e o desenvolvimento do conflito narrativo.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>16 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="16">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>A vida e o ministério de Jesus</h1>
+        <div class="gold-rule"></div>
+        <p>Os Evangelhos situam o ministério de Jesus na Galileia, em regiões próximas e, de modo decisivo, em Jerusalém. Seu anúncio central é a chegada do Reino de Deus, acompanhado de ensino, curas, libertações, acolhimento e confronto com a injustiça e a hipocrisia religiosa.</p><p>Jesus ensinava por parábolas, debates, instruções e ações simbólicas. Chamou discípulos para acompanhá-lo e participar da proclamação. Sua autoridade é apresentada em relação à Lei, aos profetas, ao perdão dos pecados e ao senhorio de Deus.</p><p>A cronologia exata de todos os acontecimentos permanece discutida. A leitura cuidadosa distingue o que os Evangelhos afirmam claramente das reconstruções harmonizadoras que tentam ordenar cada episódio em uma única sequência.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>17 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="17">
+      <div class="page-inner">
+        <div class="running">Parte II — Os Evangelhos</div>
+        <h1>A paixão, morte e ressurreição</h1>
+        <div class="gold-rule"></div>
+        <p>A paixão de Jesus ocupa lugar central nos quatro Evangelhos. A entrada em Jerusalém, a última ceia, a oração no Getsêmani, a prisão, os julgamentos, a crucificação e o sepultamento são narrados como acontecimentos decisivos para a compreensão de sua missão.</p><p>A morte de Jesus é interpretada no Novo Testamento por imagens de sacrifício, aliança, redenção, reconciliação e vitória. Essas imagens são complementares e não devem ser reduzidas a uma única fórmula explicativa.</p><p>A ressurreição é o fundamento da proclamação apostólica. Os relatos apresentam o túmulo vazio e encontros com o Ressuscitado. Em 1 Coríntios 15, Paulo transmite uma tradição recebida e argumenta que a ressurreição de Cristo é central para a esperança cristã.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>18 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="18">
+      <div class="page-inner">
+        <div class="running">Parte III — Atos e a missão apostólica</div>
+        <h1>Atos dos Apóstolos: estrutura e propósito</h1>
+        <div class="gold-rule"></div>
+        <p>Atos é o segundo volume da obra de Lucas e narra a expansão do testemunho cristão de Jerusalém até Roma. O livro relaciona a ação do Espírito Santo, a proclamação apostólica, a formação de comunidades e a missão entre judeus e gentios.</p><p>Atos 1:8 oferece uma estrutura geográfica e teológica: Jerusalém, Judeia, Samaria e os confins da terra. A narrativa acompanha Pedro, Estêvão, Filipe, Barnabé, Paulo e outros cooperadores.</p><p>Atos não pretende registrar todos os acontecimentos da Igreja primitiva. É uma narrativa seletiva, com discursos e episódios organizados para mostrar a continuidade da missão de Jesus por meio do testemunho capacitado pelo Espírito.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>19 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="19">
+      <div class="page-inner">
+        <div class="running">Parte III — Atos e a missão apostólica</div>
+        <h1>Pentecostes e a Igreja em Jerusalém</h1>
+        <div class="gold-rule"></div>
+        <p>Atos 2 descreve a descida do Espírito Santo no dia de Pentecostes. O acontecimento é acompanhado por sinais e pela proclamação das grandezas de Deus em diferentes línguas, reunindo pessoas de diversas regiões.</p><p>Pedro interpreta o acontecimento à luz do profeta Joel e anuncia a morte e ressurreição de Jesus. A resposta inclui arrependimento, batismo e integração à comunidade. A vida dos primeiros discípulos é descrita por ensino, comunhão, partir do pão e orações.</p><p>Pentecostes é apresentado como marco da missão pública da Igreja. O texto destaca a iniciativa divina e a capacitação para testemunhar, não apenas uma experiência individual isolada.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>20 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="20">
+      <div class="page-inner">
+        <div class="running">Parte III — Atos e a missão apostólica</div>
+        <h1>Da perseguição à expansão missionária</h1>
+        <div class="gold-rule"></div>
+        <p>A perseguição em Jerusalém dispersou discípulos e contribuiu para a expansão da mensagem. Atos apresenta o martírio de Estêvão, a atuação de Filipe em Samaria e o encontro do evangelho com o oficial etíope.</p><p>A conversão de Saulo é narrada como transformação decisiva. Aquele que perseguia os discípulos passa a anunciar Jesus. Pedro também é conduzido a reconhecer que Deus acolhe pessoas de outras nações, como demonstra o episódio de Cornélio.</p><p>Esses episódios mostram que a missão ultrapassa fronteiras geográficas e culturais. A inclusão dos gentios não elimina a origem judaica do movimento cristão, mas revela a amplitude da promessa anunciada pelos apóstolos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>21 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="21">
+      <div class="page-inner">
+        <div class="running">Parte III — Atos e a missão apostólica</div>
+        <h1>As viagens missionárias de Paulo</h1>
+        <div class="gold-rule"></div>
+        <p>Atos descreve viagens missionárias nas quais Paulo e seus colaboradores anunciam Jesus em cidades da Ásia Menor e da Grécia. Antioquia da Síria aparece como importante centro de envio e cooperação.</p><p>A missão envolvia sinagogas, praças, casas e espaços públicos. Paulo dialogava com as Escrituras de Israel e com públicos gentios, adaptando a forma de comunicação sem alterar o centro da proclamação: Jesus crucificado e ressuscitado.</p><p>As viagens também mostram conflitos, prisões, oposição, formação de líderes e cuidado com as comunidades. A missão apostólica não foi empreendimento solitário: Barnabé, Silas, Timóteo, Lucas, Priscila, Áquila e muitos outros participaram.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>22 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="22">
+      <div class="page-inner">
+        <div class="running">Parte III — Atos e a missão apostólica</div>
+        <h1>O Concílio de Jerusalém</h1>
+        <div class="gold-rule"></div>
+        <p>Atos 15 relata uma controvérsia sobre a necessidade de os gentios convertidos serem circuncidados e guardarem a Lei de Moisés. A questão envolvia a identidade do povo de Deus e as condições de acolhimento dos não judeus.</p><p>Apóstolos e presbíteros reuniram-se em Jerusalém, ouviram testemunhos e discutiram as Escrituras. A decisão reconheceu a ação de Deus entre os gentios e estabeleceu orientações para a comunhão entre os grupos.</p><p>O episódio é fundamental para compreender a missão gentílica e a relação entre judeus e gentios na Igreja primitiva. Deve ser estudado em conjunto com Gálatas 2 e outros textos paulinos, considerando as diferenças de contexto e interpretação.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>23 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="23">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>A carta aos Romanos</h1>
+        <div class="gold-rule"></div>
+        <p>Romanos apresenta uma exposição ampla do evangelho, tratando do pecado, da justiça de Deus, da fé, da graça, da união com Cristo, da vida no Espírito, de Israel e da missão. Paulo escreve a uma comunidade que não fundou e deseja fortalecer a comunhão.</p><p>Romanos 1–4 desenvolve a necessidade universal da graça e a justificação pela fé. Romanos 5–8 trata dos efeitos da obra de Cristo e da vida no Espírito. Romanos 9–11 aborda Israel e as promessas de Deus. Romanos 12–16 apresenta consequências práticas para a vida comunitária.</p><p>A carta não deve ser reduzida a um tratado abstrato. Sua teologia serve à unidade, à missão e à transformação da vida. Romanos 12:1–2 sintetiza o chamado a uma existência oferecida a Deus.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>24 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="24">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Coríntios e os desafios da comunidade</h1>
+        <div class="gold-rule"></div>
+        <p>As cartas aos Coríntios tratam de divisões, imoralidade, disputas, casamento, alimentos, liberdade cristã, dons espirituais, culto e ressurreição. A comunidade vivia em uma cidade importante, marcada por diversidade social e religiosa.</p><p>Em 1 Coríntios 12–14, Paulo ensina que os dons devem servir à edificação do corpo e ser exercidos com amor e ordem. O capítulo 13 não é um texto isolado sobre romance, mas parte de uma instrução sobre a vida comunitária.</p><p>2 Coríntios revela tensões no relacionamento entre Paulo e a igreja, além de tratar do ministério, sofrimento, generosidade e reconciliação. As cartas mostram que comunidades cristãs reais enfrentavam conflitos e precisavam de orientação pastoral.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>25 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="25">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Gálatas e a liberdade em Cristo</h1>
+        <div class="gold-rule"></div>
+        <p>Gálatas defende que os gentios são acolhidos por Deus mediante a fé em Cristo, não pela adoção da circuncisão como requisito de pertencimento. Paulo argumenta a partir da promessa feita a Abraão e da obra de Cristo.</p><p>A liberdade cristã não é licença para o egoísmo. Gálatas 5 contrapõe as obras da carne ao fruto do Espírito e chama os discípulos a servirem uns aos outros em amor.</p><p>A carta é essencial para estudar graça, fé, promessa, Lei, identidade e unidade. Sua leitura exige compreender a controvérsia concreta que motivou Paulo a escrever.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>26 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="26">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Efésios, Filipenses, Colossenses e Filemom</h1>
+        <div class="gold-rule"></div>
+        <p>Efésios destaca a reconciliação em Cristo, a unidade de judeus e gentios, a Igreja como corpo e a nova vida. Filipenses enfatiza alegria, humildade, perseverança e o exemplo de Cristo, especialmente em 2:5–11.</p><p>Colossenses apresenta a supremacia de Cristo sobre toda a criação e alerta contra ensinamentos que diminuam sua suficiência. Filemom é uma carta pessoal que apela à recepção de Onésimo como irmão, oferecendo uma janela para a ética cristã nas relações sociais.</p><p>Essas cartas combinam doutrina e prática. A identidade recebida em Cristo deve produzir relações marcadas por humildade, perdão, serviço, gratidão e amor.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>27 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="27">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>As cartas aos Tessalonicenses</h1>
+        <div class="gold-rule"></div>
+        <p>1 Tessalonicenses encoraja uma comunidade jovem na fé, elogia sua perseverança e responde a dúvidas sobre os que morreram em Cristo e a esperança da vinda do Senhor.</p><p>2 Tessalonicenses trata de confusões sobre o Dia do Senhor, perseverança diante da oposição e responsabilidade no trabalho. As duas cartas mostram que a esperança futura deve fortalecer a fidelidade presente.</p><p>A leitura dos textos escatológicos exige atenção ao propósito pastoral. Não se deve transformar cada imagem ou expressão em calendário especulativo, ignorando o chamado à vigilância, consolação e vida responsável.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>28 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="28">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>As cartas pastorais</h1>
+        <div class="gold-rule"></div>
+        <p>1 e 2 Timóteo e Tito são tradicionalmente chamadas cartas pastorais porque tratam da liderança, do ensino, da organização comunitária e da preservação da fé recebida.</p><p>As cartas destacam caráter, maturidade, domínio próprio, fidelidade à Palavra e cuidado com diferentes grupos da comunidade. A liderança cristã é apresentada como serviço e exemplo, não como privilégio para domínio pessoal.</p><p>Questões de autoria, data e contexto são debatidas na pesquisa acadêmica. A leitura confessional tradicional atribui as cartas a Paulo; estudos críticos discutem a linguagem e o desenvolvimento institucional. É importante indicar qual perspectiva está sendo apresentada.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>29 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="29">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Hebreus</h1>
+        <div class="gold-rule"></div>
+        <p>Hebreus apresenta Jesus como revelação suprema de Deus, superior aos anjos e a Moisés, e como sumo sacerdote segundo a ordem de Melquisedeque. A obra interpreta temas do culto e das Escrituras de Israel à luz da obra de Cristo.</p><p>Hebreus 8–10 desenvolve a nova aliança e a suficiência do sacrifício de Jesus. As advertências e exortações chamam os leitores à perseverança, à confiança e à aproximação de Deus.</p><p>O autor não é identificado no texto. Ao longo da história foram propostas diferentes atribuições, mas não há consenso seguro. A obra deve ser lida respeitando sua forma de sermão ou discurso escrito, com forte uso das Escrituras.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>30 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="30">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Tiago e a fé que se expressa em obras</h1>
+        <div class="gold-rule"></div>
+        <p>A carta de Tiago trata de provações, sabedoria, domínio da língua, favoritismo, cuidado dos necessitados e prática da Palavra. Sua ênfase é que a fé verdadeira não permanece estéril.</p><p>Tiago 2 discute a relação entre fé e obras, utilizando Abraão e Raabe como exemplos. O argumento não precisa ser colocado em oposição simplista a Paulo: os autores enfrentam problemas diferentes e usam termos em contextos distintos.</p><p>A carta convida a uma espiritualidade coerente, na qual a confissão religiosa se manifesta em misericórdia, justiça, paciência e integridade.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>31 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="31">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>1 e 2 Pedro e Judas</h1>
+        <div class="gold-rule"></div>
+        <p>1 Pedro encoraja comunidades que enfrentam sofrimento e marginalização, chamando-as à esperança, santidade e bom testemunho. A identidade do povo de Deus é descrita com imagens provenientes das Escrituras de Israel.</p><p>2 Pedro adverte contra falsos mestres e reafirma a esperança da promessa divina. Judas também combate ensinamentos destrutivos e convoca os leitores a permanecerem na fé recebida.</p><p>Essas cartas usam linguagem de exortação e alerta. A interpretação deve considerar os destinatários, os problemas enfrentados e as imagens bíblicas utilizadas pelos autores.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>32 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="32">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>As cartas de João</h1>
+        <div class="gold-rule"></div>
+        <p>1 João apresenta temas como comunhão, verdade, amor, obediência e discernimento. A confissão correta sobre Jesus e o amor concreto aos irmãos aparecem como dimensões inseparáveis da vida cristã.</p><p>2 João alerta contra ensinamentos que negam a verdadeira vinda de Jesus Cristo em carne. 3 João trata de hospitalidade, cooperação missionária e conflitos de liderança em uma comunidade.</p><p>As cartas devem ser lidas em conjunto com o Evangelho de João, observando vocabulário e temas comuns, sem presumir que todos os detalhes de autoria e circunstância estejam resolvidos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>33 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="33">
+      <div class="page-inner">
+        <div class="running">Parte IV — As cartas apostólicas</div>
+        <h1>Apocalipse: gênero e contexto</h1>
+        <div class="gold-rule"></div>
+        <p>Apocalipse é literatura apocalíptica e profética em forma de carta às sete igrejas da Ásia. Suas visões utilizam símbolos, números, imagens do Antigo Testamento e cenas celestiais para fortalecer comunidades sob pressão.</p><p>O livro não deve ser lido como uma sequência simples de notícias antecipadas. Seus símbolos dialogam intensamente com Daniel, Ezequiel, Zacarias, Êxodo e os Salmos. A linguagem visual comunica juízo, perseverança, adoração e esperança.</p><p>A identificação exata de cada símbolo e a relação entre as visões são debatidas entre tradições interpretativas. Uma leitura responsável começa pelas sete igrejas e pelo contexto romano, antes de formular aplicações para outras épocas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>34 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="34">
+      <div class="page-inner">
+        <div class="running">Parte V — Apocalipse e a esperança cristã</div>
+        <h1>As sete igrejas e a mensagem às comunidades</h1>
+        <div class="gold-rule"></div>
+        <p>Apocalipse 2–3 contém mensagens às igrejas de Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia e Laodiceia. Cada mensagem inclui conhecimento da situação comunitária, elogio ou repreensão, chamado ao arrependimento e promessa ao vencedor.</p><p>As cartas tratam de perseverança, fidelidade, doutrina, amor, compromisso e vigilância. Elas mostram que a esperança escatológica não dispensa a avaliação da vida presente das igrejas.</p><p>As sete comunidades eram reais no cenário da Ásia Menor. A aplicação contemporânea deve respeitar o contexto original e reconhecer que os chamados à fidelidade podem instruir a Igreja em diferentes épocas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>35 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="35">
+      <div class="page-inner">
+        <div class="running">Parte V — Apocalipse e a esperança cristã</div>
+        <h1>O conflito, o juízo e a vitória do Cordeiro</h1>
+        <div class="gold-rule"></div>
+        <p>As visões de Apocalipse apresentam conflito entre o Reino de Deus e poderes que exigem lealdade idolátrica. Dragão, bestas, Babilônia e outras figuras representam forças de oposição a Deus, descritas por meio de símbolos complexos.</p><p>O Cordeiro aparece como vencedor por meio de sua entrega. O livro confronta a sedução do poder, da riqueza e da violência, chamando os santos à fidelidade. O juízo divino afirma que a injustiça não terá a palavra final.</p><p>As imagens devem ser interpretadas à luz das Escrituras e do propósito pastoral do livro. Identificações precipitadas de personagens contemporâneos podem desviar a atenção da mensagem central: adoração a Deus e perseverança em Cristo.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>36 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="36">
+      <div class="page-inner">
+        <div class="running">Parte V — Apocalipse e a esperança cristã</div>
+        <h1>Novos céus e nova terra</h1>
+        <div class="gold-rule"></div>
+        <p>Apocalipse 21–22 encerra a Bíblia com a visão de novos céus e nova terra, da Nova Jerusalém e da presença de Deus com seu povo. A morte, o luto, o pranto e a dor deixam de existir.</p><p>A imagem da cidade reúne temas de criação, aliança, templo, luz e comunhão. O rio da água da vida e a árvore da vida retomam imagens de Gênesis e anunciam a restauração da criação.</p><p>A esperança cristã não é fuga da criação, mas expectativa da renovação realizada por Deus. O livro termina com o convite à fidelidade e com a esperança da vinda do Senhor.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>37 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="37">
+      <div class="page-inner">
+        <div class="running">Parte V — Apocalipse e a esperança cristã</div>
+        <h1>A unidade da mensagem do Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Os 27 livros apresentam diversidade de autores, gêneros, destinatários e circunstâncias, mas testemunham uma mensagem centrada em Jesus Cristo. Sua vida, morte, ressurreição e senhorio fundamentam a proclamação, a vida comunitária e a esperança futura.</p><p>O Reino de Deus, a nova aliança, o Espírito Santo, a Igreja, a missão, a santidade, a justiça, o amor e a consumação atravessam o conjunto. A unidade não elimina as diferenças entre os escritos; permite ouvi-los em diálogo.</p><p>A leitura canônica deve respeitar cada livro e, ao mesmo tempo, observar como os testemunhos se relacionam. A Bíblia é estudada com reverência, atenção histórica, responsabilidade interpretativa e disposição para obedecer.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>38 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="38">
+      <div class="page-inner">
+        <div class="running">Parte V — Apocalipse e a esperança cristã</div>
+        <h1>Como estudar e interpretar o Novo Testamento</h1>
+        <div class="gold-rule"></div>
+        <p>Comece pela leitura integral do livro, identificando seu gênero, destinatários, ocasião e estrutura. Observe palavras repetidas, conectivos, argumentos, personagens, mudanças de cena e referências às Escrituras de Israel.</p><p>A exegese busca compreender o sentido do texto em seu contexto. A aplicação pergunta como a mensagem alcança a Igreja e a vida do leitor hoje. Essas etapas devem permanecer relacionadas, sem transformar preferências pessoais em significado original.</p><p>Compare traduções, consulte mapas e introduções confiáveis, verifique referências cruzadas e diferencie afirmações textuais de hipóteses históricas. Quando houver divergência entre intérpretes, apresente os argumentos com clareza e humildade.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>39 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="39">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Glossário de termos bíblicos</h1>
+        <div class="gold-rule"></div>
+        <p>Apóstolo: enviado ou comissionado; no Novo Testamento, designa especialmente testemunhas e enviados de Cristo. Cânon: coleção de escritos reconhecidos como Escritura. Evangelho: boa notícia; proclamação da ação salvadora de Deus em Cristo.</p><p>Exegese: interpretação que busca compreender o sentido do texto em seu contexto. Koiné: forma comum da língua grega difundida no período helenístico e romano. Messias: ungido; em grego, Christos.</p><p>Parousia: termo grego frequentemente usado para a vinda ou presença de Cristo. Pentecostes: festa judaica associada ao acontecimento narrado em Atos 2. Sinótico: designação de Mateus, Marcos e Lucas por suas semelhanças narrativas.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>40 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="40">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Panorama cronológico</h1>
+        <div class="gold-rule"></div>
+        <p>Final do século I a.C. e início do século I d.C.: contexto do nascimento de Jesus, sob o domínio romano e durante o governo de Herodes, o Grande, e seus sucessores.</p><p>Por volta das décadas de 20–30 d.C.: ministério público de Jesus, sua crucificação e a proclamação de sua ressurreição. As datas exatas são discutidas.</p><p>Décadas de 30–60 d.C.: expansão inicial da Igreja, missão de Paulo e circulação de cartas. Décadas posteriores do século I: composição e circulação dos Evangelhos e de outros escritos, conforme cronologias debatidas.</p><p>Final do século I e início do século II: testemunhos cristãos antigos citam e utilizam escritos que viriam a integrar o Novo Testamento. O reconhecimento canônico desenvolveu-se ao longo dos séculos.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>41 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="41">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Referências bibliográficas para aprofundamento</h1>
+        <div class="gold-rule"></div>
+        <p>Fontes primárias: os 27 livros do Novo Testamento; Josefo, Antiguidades Judaicas e Guerra dos Judeus; Fílon de Alexandria; inscrições e documentos do mundo greco-romano.</p><p>Introduções e estudos: Raymond E. Brown, An Introduction to the New Testament; D. A. Carson e Douglas J. Moo, An Introduction to the New Testament; Craig S. Keener, The IVP Bible Background Commentary: New Testament; Bruce M. Metzger e Bart D. Ehrman, The Text of the New Testament.</p><p>História e contexto: E. P. Sanders, Judaism: Practice and Belief; James D. G. Dunn, Jesus Remembered; N. T. Wright, The New Testament and the People of God; Larry Hurtado, Lord Jesus Christ.</p><p>Nota editorial: conferir edição, tradução, editora, ano e ISBN de cada obra antes da publicação. Esta lista é bibliográfica indicativa e não afirma consulta direta a todas as obras.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>42 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="42">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Índice seletivo de passagens bíblicas</h1>
+        <div class="gold-rule"></div>
+        <p>Evangelhos: Mateus 5–7 (Sermão do Monte); Marcos 8:27–38 (confissão e discipulado); Lucas 4:16–21 (programa do ministério); João 1:1–18 (o Verbo); João 20:30–31 (propósito do Evangelho).</p><p>Atos e missão: Atos 1:8 (testemunho); Atos 2 (Pentecostes); Atos 10 (Cornélio); Atos 15 (assembleia de Jerusalém).</p><p>Cartas: Romanos 3–8; 1 Coríntios 12–15; Gálatas 3–5; Efésios 2; Filipenses 2:5–11; Hebreus 8–10; Tiago 2; 1 Pedro 1.</p><p>Apocalipse: capítulos 1–3 (Cristo e as igrejas); 4–5 (adoração e o Cordeiro); 12–14 (conflito); 21–22 (nova criação). Índice seletivo, não exaustivo.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>43 / 44</span></footer>
+      </div>
+    </article>
+    <article class="page" data-page="43">
+      <div class="page-inner">
+        <div class="running">Elementos pós-textuais</div>
+        <h1>Orientações para leitura dos 27 livros</h1>
+        <div class="gold-rule"></div>
+        <p>Evangelhos: leia cada narrativa integralmente e observe a apresentação de Jesus, os conflitos, os ensinamentos, os sinais e o desfecho em Jerusalém.</p><p>Atos: acompanhe a expansão geográfica do testemunho e a ação do Espírito Santo. Cartas: identifique destinatários, ocasião, argumento principal e aplicações comunitárias.</p><p>Apocalipse: leia as visões em diálogo com o Antigo Testamento e com as sete igrejas destinatárias. Evite interpretações isoladas de símbolos e previsões sem fundamento textual.</p>
+        <footer><span>EDITORA ATALAIA · ATB-002</span><span>44 / 44</span></footer>
+      </div>
+    </article>
+    </div>
+    <div class="notice"><strong>Nota editorial:</strong> versão inicial de estudo e diagramação do volume ATB-002. O conteúdo é uma síntese introdutória original, organizada para leitura em Flipbook. Antes da publicação definitiva, recomenda-se revisão bíblica, histórica, bibliográfica e ortográfica, além da conferência das referências e da edição final.</div>
+  </section>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const toc=[...document.querySelectorAll('.toc-item')];
+let current=0;
+function show(n){
+ current=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((p,i)=>p.classList.toggle('active',i===current));
+ toc.forEach((b,i)=>b.classList.toggle('active',i+1===current));
+ document.getElementById('counter').textContent=(current+1)+' / '+pages.length;
+ document.getElementById('progress').style.width=((current+1)/pages.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===pages.length-1;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.getElementById('print').addEventListener('click',()=>window.print());
+toc.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.target))));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+show(0);
+</script>
+</body>
+</html>
